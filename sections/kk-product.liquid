@@ -1,0 +1,158 @@
+{%- comment -%}
+  Fiche produit : t-shirt 3D (ou aperçu 2D), couleur, signe, chiffre, unité, taille, consentement au fil
+  de la communauté (Loi 25 : case décochée, facultatif), ajout au panier avec le fichier d'impression. Textes FR et EN.
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'taille' or oname contains 'size'
+      assign size_option = option
+    endif
+  endfor
+-%}
+<section class="kk-pdp" aria-label="{{ product.title | escape }}">
+  <script type="application/json" data-kk-product>
+    {"id": {{ product.id }}, "handle": {{ product.handle | json }}, "price": {{ product.price }}, "options": {{ product.options | json }},
+     "variants": [{%- for v in product.variants -%}{"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+  </script>
+  <div class="wrap" data-kk-config>
+    <div class="pdp">
+      <div class="pdp__media">
+        {% render 'kk-stage', label: section.settings.stage_label, label_en: section.settings.stage_label_en %}
+        <div class="pdp__views">
+          <span class="label vitrine__hint"><svg viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 6h28M5 2 1 6l4 4M25 2l4 4-4 4"/></svg><span data-l="fr">Glisse pour tourner</span><span data-l="en">Drag to turn</span></span>
+          <button type="button" class="stage__note" data-kk-note data-side="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span data-note="back"><span data-l="fr">Ton chiffre est au dos</span><span data-l="en">Your number is on the back</span></span><span data-note="front"><span data-l="fr">Ton chiffre est devant</span><span data-l="en">Your number is on the front</span></span></button>
+        </div>
+      </div>
+      <div class="pdp__info">
+        <div class="pdp__head">
+          <p class="label crumbs"><a href="{{ routes.root_url }}"><span data-l="fr">Accueil</span><span data-l="en">Home</span></a><span aria-hidden="true">/</span><span>{% render 'kk-t', fr: section.settings.crumb, en: section.settings.crumb_en %}</span></p>
+          <h1 class="h3">{% render 'kk-t', fr: product.title, en: section.settings.title_en %}</h1>
+          <p class="pdp__price" data-kk-price>{{ current.price | money_without_trailing_zeros }}</p>
+          {%- if section.settings.lead != blank -%}<p class="body">{% render 'kk-t', fr: section.settings.lead, en: section.settings.lead_en %}</p>{%- endif -%}
+        </div>
+
+        <div class="grp" role="group" aria-labelledby="g-col-{{ section.id }}">
+          <div class="grp__h"><span class="label" id="g-col-{{ section.id }}"><span data-l="fr">Couleur</span><span data-l="en">Colour</span></span><span class="small" data-color-name>Blanc</span></div>
+          <div class="sw">
+            <button type="button" class="sw__b" data-set="colorway" data-v="blanc" aria-pressed="true" aria-label="Blanc" data-en-aria-label="White" style="--c:#F3F3F0"></button>
+            <button type="button" class="sw__b" data-set="colorway" data-v="gris" aria-pressed="false" aria-label="Gris chiné" data-en-aria-label="Heather grey" style="--c:#A3A5A8"></button>
+            <button type="button" class="sw__b" data-set="colorway" data-v="noir" aria-pressed="false" aria-label="Noir" data-en-aria-label="Black" style="--c:#141416"></button>
+          </div>
+        </div>
+
+        <div class="grp" role="group" aria-labelledby="g-num-{{ section.id }}">
+          <div class="grp__h"><span class="label" id="g-num-{{ section.id }}"><span data-l="fr">Ton chiffre</span><span data-l="en">Your number</span></span><span class="small">{% render 'kk-t', fr: section.settings.number_help, en: section.settings.number_help_en %}</span></div>
+          <div class="digits">
+            <div class="digits__ctl"><span class="small"><span data-l="fr">Signe</span><span data-l="en">Sign</span></span>
+              <div class="seg" role="group" aria-label="Signe" data-en-aria-label="Sign">
+                <button type="button" data-set="sign" data-v="-" aria-pressed="true" aria-label="Perdu" data-en-aria-label="Lost">−</button>
+                <button type="button" data-set="sign" data-v="+" aria-pressed="false" aria-label="Pris" data-en-aria-label="Gained">+</button>
+              </div>
+            </div>
+            <input class="numin" data-num type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="25" aria-label="Ton chiffre (1 à 3 chiffres)" data-en-aria-label="Your number (1 to 3 digits)">
+            <div class="digits__ctl"><span class="small"><span data-l="fr">Unité</span><span data-l="en">Unit</span></span>
+              <div class="seg" role="group" aria-label="Unité" data-en-aria-label="Unit">
+                <button type="button" data-set="unit" data-v="KG" aria-pressed="true">kg</button>
+                <button type="button" data-set="unit" data-v="LBS" aria-pressed="false">lbs</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grp" role="group" aria-labelledby="g-place-{{ section.id }}">
+          <div class="grp__h"><span class="label" id="g-place-{{ section.id }}"><span data-l="fr">Où va ton chiffre&#x202F;?</span><span data-l="en">Where does your number go?</span></span></div>
+          <div class="seg seg--wide" role="group" aria-label="Où va ton chiffre" data-en-aria-label="Where your number goes">
+            <button type="button" data-set="place" data-v="dos" aria-pressed="true"><span data-l="fr">Au dos</span><span data-l="en">On the back</span></button>
+            <button type="button" data-set="place" data-v="devant" aria-pressed="false"><span data-l="fr">Devant</span><span data-l="en">On the front</span></button>
+          </div>
+        </div>
+
+        {%- if size_option -%}
+          <div class="grp" role="group" aria-labelledby="g-size-{{ section.id }}" data-sizes>
+            <div class="grp__h"><span class="label" id="g-size-{{ section.id }}"><span data-l="fr">Taille</span><span data-l="en">Size</span></span><button type="button" class="link small" data-act="sizes" style="font-size:14px"><span data-l="fr">Guide des tailles</span><span data-l="en">Size guide</span></button></div>
+            <div class="sizes" style="grid-template-columns:repeat({{ size_option.values.size }}, minmax(0, 1fr))">
+              {%- for value in size_option.values -%}<button type="button" data-size="{{ value | escape }}" aria-pressed="false">{{ value | escape }}</button>{%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_consent -%}
+          <div class="kk-consent">
+            <label class="kk-check"><input type="checkbox" data-kk-consent><span>{% render 'kk-t', fr: section.settings.consent_label, en: section.settings.consent_label_en %}</span></label>
+            <div class="kk-consent__pseudo is-off">
+              <label class="small" for="kk-pseudo-{{ section.id }}">{% render 'kk-t', fr: section.settings.pseudo_label, en: section.settings.pseudo_label_en %}</label>
+              <input class="kk-field" id="kk-pseudo-{{ section.id }}" data-kk-pseudo type="text" maxlength="24" autocomplete="nickname" placeholder="{{ section.settings.pseudo_placeholder | escape }}" data-en-placeholder="{{ section.settings.pseudo_placeholder_en | default: section.settings.pseudo_placeholder | escape }}" disabled>
+            </div>
+            <p class="kk-test">{% render 'kk-t', fr: section.settings.consent_help, en: section.settings.consent_help_en %}</p>
+          </div>
+        {%- endif -%}
+
+        <div class="add-wrap">
+          <button class="btn btn--wide" type="button" data-kk-add><span data-l="fr">Ajouter au panier</span><span data-l="en">Add to bag</span> · {{ current.price | money_without_trailing_zeros }}</button>
+          <p class="kk-msg" data-kk-msg role="alert" hidden></p>
+          {%- if settings.test_mode -%}<p class="kk-test">{% render 'kk-t', fr: section.settings.test_note, en: section.settings.test_note_en %}</p>{%- endif -%}
+          <p class="kk-test">{% render 'kk-t', fr: section.settings.policy_note, en: section.settings.policy_note_en %}</p>
+        </div>
+
+        <div class="acc">
+          {%- for block in section.blocks -%}
+            <details {{ block.shopify_attributes }}><summary>{% render 'kk-t', fr: block.settings.title, en: block.settings.title_en %}<i aria-hidden="true"></i></summary><div class="rte" style="margin:0 0 20px;font-size:15px">{% render 'kk-t', fr: block.settings.text, en: block.settings.text_en, rich: true %}</div></details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+    <div class="worn" data-rv>
+      {%- assign imgs = product.media | where: 'media_type', 'image' -%}
+      {%- if imgs.size > 0 -%}
+        {%- for m in imgs limit: 3 -%}{{ m | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(min-width: 820px) 33vw, 50vw', style: 'width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px' }}{%- endfor -%}
+      {%- else -%}
+        {% render 'kk-ph', title: 'Photo portée · face', title_en: 'Worn photo · front', meta: '4:5' %}
+        {% render 'kk-ph', title: 'Photo portée · dos', title_en: 'Worn photo · back', meta: '4:5' %}
+        {% render 'kk-ph', title: "Détail de l'impression", title_en: 'Print detail', meta: 'Macro · 16:10' %}
+      {%- endif -%}
+    </div>
+  </div>
+  <div style="height:var(--sec)"></div>
+</section>
+{% schema %}
+{
+  "name": "Fiche produit KOKOON",
+  "class": "kk-sec-product",
+  "settings": [
+    { "type": "text", "id": "title_en", "label": "Nom du produit en anglais", "default": "Away From My Old Self T-shirt", "info": "En français, c'est le nom du produit dans Shopify." },
+    { "type": "text", "id": "crumb", "label": "Fil d'Ariane (FR)", "default": "T-shirts" },
+    { "type": "text", "id": "crumb_en", "label": "Fil d'Ariane (EN)", "default": "T-shirts" },
+    { "type": "textarea", "id": "lead", "label": "Phrase d'accroche (FR)", "default": "Oversize, épais, coupé pour s'entraîner. Ton chiffre imprimé au dos, à Montréal." },
+    { "type": "textarea", "id": "lead_en", "label": "Phrase d'accroche (EN)", "default": "Oversized, thick, cut for training. Your number printed on the back, in Montreal." },
+    { "type": "text", "id": "number_help", "label": "Aide du chiffre (FR)", "default": "1 à 3 chiffres, imprimé tel quel" },
+    { "type": "text", "id": "number_help_en", "label": "Aide du chiffre (EN)", "default": "1 to 3 digits, printed as is" },
+    { "type": "text", "id": "stage_label", "label": "Description pour les lecteurs d'écran (FR)", "default": "Le t-shirt KOKOON, avec ton chiffre au dos. Glisse pour le tourner." },
+    { "type": "text", "id": "stage_label_en", "label": "Description pour les lecteurs d'écran (EN)", "default": "The KOKOON tee, with your number on the back. Drag to turn it." },
+    { "type": "header", "content": "Communauté (Loi 25)" },
+    { "type": "checkbox", "id": "show_consent", "label": "Proposer d'apparaître dans le fil", "default": true },
+    { "type": "text", "id": "consent_label", "label": "Case à cocher (FR)", "default": "Afficher mon résultat dans le fil de la communauté (facultatif)" },
+    { "type": "text", "id": "consent_label_en", "label": "Case à cocher (EN)", "default": "Show my result in the community feed (optional)" },
+    { "type": "text", "id": "pseudo_label", "label": "Champ pseudo (FR)", "default": "Pseudo affiché" },
+    { "type": "text", "id": "pseudo_label_en", "label": "Champ pseudo (EN)", "default": "Username shown" },
+    { "type": "text", "id": "pseudo_placeholder", "label": "Exemple de pseudo (FR)", "default": "ex. max_27, ou laisse vide pour « Anonyme »" },
+    { "type": "text", "id": "pseudo_placeholder_en", "label": "Exemple de pseudo (EN)", "default": "e.g. max_27, or leave empty for “Anonymous”" },
+    { "type": "textarea", "id": "consent_help", "label": "Explication (FR)", "default": "On affiche seulement ton pseudo et ton chiffre, jamais ton nom. Tu peux retirer ton accord à tout moment en nous écrivant." },
+    { "type": "textarea", "id": "consent_help_en", "label": "Explication (EN)", "default": "We only show your username and your number, never your name. You can withdraw your consent at any time by writing to us." },
+    { "type": "header", "content": "Mentions" },
+    { "type": "textarea", "id": "test_note", "label": "Mention du mode test (FR)", "default": "Mode test : aucun paiement ne sera prélevé et aucune commande ne sera expédiée. Ouverture mi-janvier 2027." },
+    { "type": "textarea", "id": "test_note_en", "label": "Mention du mode test (EN)", "default": "Test mode: no payment will be taken and no order will ship. Opening mid-January 2027." },
+    { "type": "textarea", "id": "policy_note", "label": "Mention retours (FR)", "default": "Imprimé à ton chiffre : pas de retour pour un changement d'avis. Un t-shirt défectueux ou mal imprimé est remplacé ou remboursé." },
+    { "type": "textarea", "id": "policy_note_en", "label": "Mention retours (EN)", "default": "Printed with your number: no returns for a change of mind. A defective or misprinted tee is replaced or refunded." }
+  ],
+  "blocks": [
+    { "type": "acc", "name": "Onglet", "settings": [
+      { "type": "text", "id": "title", "label": "Titre (FR)", "default": "Description" },
+      { "type": "text", "id": "title_en", "label": "Titre (EN)" },
+      { "type": "richtext", "id": "text", "label": "Texte (FR)", "default": "<p>Texte.</p>" },
+      { "type": "richtext", "id": "text_en", "label": "Texte (EN)" }
+    ] }
+  ]
+}
+{% endschema %}

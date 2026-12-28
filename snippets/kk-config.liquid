@@ -1,0 +1,21 @@
+{%- comment -%} Réglages et textes lus par kokoon.js. Aucune adresse postale n'est jamais publiée ici. {%- endcomment -%}
+{%- liquid
+  assign product_url = '/products/' | append: settings.product_handle
+  if settings.main_product != blank
+    assign product_url = settings.main_product.url
+  endif
+-%}
+<script>
+  window.KK = {
+    root: {{ routes.root_url | json }},
+    shopUrl: {{ request.origin | json }},
+    cart: { add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, url: {{ routes.cart_url | json }}, checkout: "/checkout" },
+    money: {{ shop.money_format | strip_html | json }},
+    testMode: {{ settings.test_mode | json }},
+    productUrl: {{ product_url | json }},
+    assets: {
+      viewer: {{ 'kokoon-3d.js' | asset_url | json }},
+      model: { js: {{ 'kokoon-tee.js' | asset_url | json }}, normal: {{ 'kokoon-tee-normal.jpg' | asset_url | json }}, weave: {{ 'kokoon-tee-weave.jpg' | asset_url | json }} }
+    }
+  };
+</script>

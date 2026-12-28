@@ -1,0 +1,15 @@
+{%- comment -%}
+  Texte bilingue : le français, et l'anglais s'il existe (sinon le français). Le bouton FR | EN choisit la langue affichée.
+  Paramètres : fr, en, rich (vrai pour du texte enrichi déjà en HTML).
+{%- endcomment -%}
+{%- liquid
+  assign t_fr = fr | default: ''
+  assign t_en = en | default: t_fr
+-%}
+{%- if t_fr == t_en -%}
+  {%- if rich -%}{{ t_fr }}{%- else -%}{{ t_fr | escape }}{%- endif -%}
+{%- elsif rich -%}
+  <div data-l="fr">{{ t_fr }}</div><div data-l="en">{{ t_en }}</div>
+{%- else -%}
+  <span data-l="fr">{{ t_fr | escape }}</span><span data-l="en">{{ t_en | escape }}</span>
+{%- endif -%}

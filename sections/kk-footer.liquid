@@ -1,0 +1,76 @@
+{%- comment -%} Pied de page : liens, pages légales, Instagram, langue, « kokoon. » géant, crédits. Aucune adresse postale. {%- endcomment -%}
+{%- liquid
+  assign product_url = '/products/' | append: settings.product_handle
+  if settings.main_product != blank
+    assign product_url = settings.main_product.url
+  endif
+-%}
+<footer class="ft" id="ft">
+  <div class="wrap">
+    <div class="ft__cols">
+      <div>
+        <h3 class="label"><span data-l="fr">Boutique</span><span data-l="en">Shop</span></h3>
+        <ul>
+          <li><a href="{{ product_url }}"><span data-l="fr">Le t-shirt</span><span data-l="en">The tee</span></a></li>
+          <li><button type="button" data-act="sizes"><span data-l="fr">Guide des tailles</span><span data-l="en">Size guide</span></button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="label"><span data-l="fr">Aide</span><span data-l="en">Help</span></h3>
+        <ul>
+          <li><a href="{{ routes.root_url }}#questions">Questions</a></li>
+          {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>{%- endif -%}
+          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>{%- endif -%}
+          {%- if shop.email != blank -%}<li><a href="mailto:{{ shop.email }}"><span data-l="fr">Nous écrire</span><span data-l="en">Write to us</span></a></li>{%- endif -%}
+        </ul>
+      </div>
+      <div>
+        <h3 class="label"><span data-l="fr">Légal</span><span data-l="en">Legal</span></h3>
+        <ul>
+          {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a></li>{%- endif -%}
+          {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title | escape }}</a></li>{%- endif -%}
+          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>{%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.link != blank -%}<li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'kk-t', fr: block.settings.label, en: block.settings.label_en %}</a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div>
+        <h3 class="label"><span data-l="fr">Suivre</span><span data-l="en">Follow</span></h3>
+        <ul>
+          {%- if settings.instagram_url != blank -%}
+            <li><a class="ig" href="{{ settings.instagram_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>{{ settings.instagram_handle | escape }}</a></li>
+          {%- endif -%}
+          <li>{% render 'kk-lang' %}</li>
+        </ul>
+      </div>
+    </div>
+    <p class="word ft__word" aria-hidden="true">{% render 'kk-wordmark' %}</p>
+    <div class="ft__base small">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }} · {% render 'kk-t', fr: section.settings.made_in, en: section.settings.made_in_en %}</span>
+      <span>{{ section.settings.slogan | escape }}</span>
+    </div>
+    <div class="ft__credit" style="margin:0 0 28px">{% render 'kk-t', fr: section.settings.credit, en: section.settings.credit_en, rich: true %}</div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Pied de page KOKOON",
+  "class": "kk-sec-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "made_in", "label": "Mention d'origine (FR)", "default": "Conçu et imprimé à Montréal" },
+    { "type": "text", "id": "made_in_en", "label": "Mention d'origine (EN)", "default": "Designed and printed in Montreal" },
+    { "type": "text", "id": "slogan", "label": "Phrase", "default": "Away from my old self." },
+    { "type": "richtext", "id": "credit", "label": "Crédits (FR)", "default": "<p>Modèle 3D : « <a href=\"https://sketchfab.com/3d-models/oversized-t-shirt-3b6e78d6a1a74370a6e5af6f312d38f7\" target=\"_blank\" rel=\"noopener\">Oversized t-shirt</a> » par kylelhb, licence <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, modifié pour KOKOON.</p>" },
+    { "type": "richtext", "id": "credit_en", "label": "Crédits (EN)", "default": "<p>3D model: “<a href=\"https://sketchfab.com/3d-models/oversized-t-shirt-3b6e78d6a1a74370a6e5af6f312d38f7\" target=\"_blank\" rel=\"noopener\">Oversized t-shirt</a>” by kylelhb, licence <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, modified for KOKOON.</p>" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Lien légal", "settings": [
+      { "type": "text", "id": "label", "label": "Texte (FR)", "default": "Mentions légales" },
+      { "type": "text", "id": "label_en", "label": "Texte (EN)", "default": "Legal notice" },
+      { "type": "url", "id": "link", "label": "Lien" }
+    ] }
+  ]
+}
+{% endschema %}

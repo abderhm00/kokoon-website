@@ -1,0 +1,6 @@
+{
+  "type": "footer",
+  "name": "Pied de page",
+  "sections": { "footer": { "type": "kk-footer", "settings": {} } },
+  "order": ["footer"]
+}

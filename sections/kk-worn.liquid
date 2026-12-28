@@ -1,0 +1,35 @@
+{%- comment -%} Porté : deux photos de bord à bord (emplacements en attendant les photos). Textes FR et EN. {%- endcomment -%}
+<section class="sec" style="padding-bottom:0" id="{{ section.settings.anchor | default: 'porte' }}" aria-labelledby="h-worn-{{ section.id }}">
+  <div class="wrap">
+    <div class="open">
+      <div class="open__l" data-rv><p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p><h2 class="h2" id="h-worn-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2></div>
+      <div class="open__r" data-rv><p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p></div>
+    </div>
+  </div>
+  <div class="split" data-rv>
+    {%- if section.settings.image_1 != blank -%}{{ section.settings.image_1 | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 820px) 50vw, 100vw', style: 'width:100%;height:auto;aspect-ratio:4/5;object-fit:cover' }}{%- else -%}{% render 'kk-ph', title: section.settings.ph_1, title_en: section.settings.ph_1_en, meta: '4:5 · 1600 × 2000' %}{%- endif -%}
+    {%- if section.settings.image_2 != blank -%}{{ section.settings.image_2 | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 820px) 50vw, 100vw', style: 'width:100%;height:auto;aspect-ratio:4/5;object-fit:cover' }}{%- else -%}{% render 'kk-ph', title: section.settings.ph_2, title_en: section.settings.ph_2_en, meta: '4:5 · 1600 × 2000' %}{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Porté",
+  "class": "kk-sec-worn",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "porte" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "Porté" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "Worn" },
+    { "type": "textarea", "id": "title", "label": "Titre (FR)", "default": "Fait pour\ns'entraîner." },
+    { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "Made\nto train." },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Les photos de campagne arrivent avec les premiers t-shirts : à l'entraînement, en plein hiver." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "Campaign photos arrive with the first tees: in training, in the middle of winter." },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1 (face, 4:5)" },
+    { "type": "text", "id": "ph_1", "label": "Emplacement vide 1 (FR)", "default": "Photo mannequin · face" },
+    { "type": "text", "id": "ph_1_en", "label": "Emplacement vide 1 (EN)", "default": "Model photo · front" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2 (dos, 4:5)" },
+    { "type": "text", "id": "ph_2", "label": "Emplacement vide 2 (FR)", "default": "Photo mannequin · dos" },
+    { "type": "text", "id": "ph_2_en", "label": "Emplacement vide 2 (EN)", "default": "Model photo · back" }
+  ],
+  "presets": [{ "name": "Porté" }]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- comment -%} Guide des tailles (provisoire : les mesures arrivent avec les t-shirts finaux). {%- endcomment -%}
+<div class="modal" id="sizes" role="dialog" aria-modal="true" aria-labelledby="sg-title" hidden>
+  <div class="modal__box">
+    <div class="modal__top">
+      <h2 class="h3" id="sg-title" style="font-size:clamp(30px,4vw,44px)"><span data-l="fr">Guide des tailles</span><span data-l="en">Size guide</span></h2>
+      <button class="hd__menu" type="button" data-act="sizes-close"><span data-l="fr">Fermer</span><span data-l="en">Close</span></button>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col"><span data-l="fr">Taille</span><span data-l="en">Size</span></th><th scope="col"><span data-l="fr">Poitrine (cm)</span><span data-l="en">Chest (cm)</span></th><th scope="col"><span data-l="fr">Longueur (cm)</span><span data-l="en">Length (cm)</span></th><th scope="col"><span data-l="fr">Manche (cm)</span><span data-l="en">Sleeve (cm)</span></th></tr></thead>
+        <tbody>
+          {%- assign sizes = 'S,M,L,XL,XXL' | split: ',' -%}
+          {%- for s in sizes -%}<tr><th scope="row" style="color:var(--fg);font-size:15px;letter-spacing:0">{{ s }}</th><td>—</td><td>—</td><td>—</td></tr>{%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0"><span data-l="fr">Guide provisoire : les mesures seront publiées avec les t-shirts finaux, prises à plat. La coupe est oversize : prends ta taille habituelle pour un look ample.</span><span data-l="en">Provisional guide: measurements will be published with the final tees, taken flat. The cut is oversized: take your usual size for a loose look.</span></p>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+{
+  "type": "header",
+  "name": "En-tête",
+  "sections": { "header": { "type": "kk-header", "settings": { "menu": "menu-kokoon" } } },
+  "order": ["header"]
+}

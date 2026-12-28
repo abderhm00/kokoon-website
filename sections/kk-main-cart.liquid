@@ -1,0 +1,41 @@
+{%- comment -%} Le panier en page complète (sans JavaScript ou depuis un lien direct). {%- endcomment -%}
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label"><span data-l="fr">Panier</span><span data-l="en">Bag</span></p><h1 class="h2"><span data-l="fr">Ton panier</span><span data-l="en">Your bag</span></h1></div>
+  {%- if cart.item_count == 0 -%}
+    <p class="lead"><span data-l="fr">Ton panier est vide.</span><span data-l="en">Your bag is empty.</span></p>
+    <p style="margin-top:24px"><a class="btn btn--line" href="{{ routes.root_url }}"><span data-l="fr">Retour à l&#x27;accueil</span><span data-l="en">Back to home</span></a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cartpg">
+      <div>
+        {%- for item in cart.items -%}
+          {%- assign kk = item.properties['_kk'] | split: '|' -%}
+          <div class="item">
+            <div class="item__pic{% if kk[5] == 'devant' %} is-front{% endif %}" style="--tee:{% case kk[1] %}{% when 'noir' %}#141416{% when 'gris' %}#A3A5A8{% else %}#F3F3F0{% endcase %}"><svg viewBox="0 0 900 1000" aria-hidden="true"><use href="#kk-tee-{% if kk[5] == 'devant' %}front{% else %}back{% endif %}"/></svg></div>
+            <div class="item__b">
+              <div class="item__t"><a href="{{ item.url }}">{{ item.product.title | escape }}</a><span class="num">{{ item.final_line_price | money_without_trailing_zeros }}</span></div>
+              <div class="item__d">
+                {%- unless item.product.has_only_default_variant -%}{{ item.variant.title | escape }}{%- endunless -%}
+                {%- for p in item.properties -%}{%- assign first = p.first | slice: 0 -%}{%- unless first == '_' or p.last == blank -%} · {{ p.first | escape }} : {{ p.last | escape }}{%- endunless -%}{%- endfor -%}
+              </div>
+              <div class="item__a">
+                <label class="sr" for="q-{{ forloop.index }}"><span data-l="fr">Quantité</span><span data-l="en">Quantity</span></label>
+                <input id="q-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                <a class="rm" href="{{ item.url_to_remove }}"><span data-l="fr">Retirer</span><span data-l="en">Remove</span></a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="cartpg__sum">
+        <div class="cartpg__row"><span><span data-l="fr">Sous-total</span><span data-l="en">Subtotal</span></span><span class="num">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+        <p class="small" style="margin:0"><span data-l="fr">Taxes et livraison calculées à la caisse.</span><span data-l="en">Taxes and shipping calculated at checkout.</span></p>
+        {%- if settings.test_mode -%}<p class="kk-test"><span data-l="fr">Mode test : la caisse fonctionne, mais aucun paiement n&#x27;est prélevé et rien n&#x27;est expédié. Choisis « Commande test (aucun paiement) ».</span><span data-l="en">Test mode: checkout works, but no payment is taken and nothing ships. Choose “Commande test (aucun paiement)”.</span></p>{%- endif -%}
+        <button class="btn btn--wide" type="submit" name="checkout"><span data-l="fr">Passer à la caisse</span><span data-l="en">Checkout</span></button>
+        <button class="link small" type="submit" name="update" style="justify-self:start"><span data-l="fr">Mettre à jour</span><span data-l="en">Update</span></button>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Panier", "class": "kk-sec-cart", "settings": [] }
+{% endschema %}

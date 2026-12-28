@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F2F5F7">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+    {%- endif -%}
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} – {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {%- if template.suffix == 'atelier' -%}
+      <meta name="robots" content="noindex, nofollow">
+    {%- endif -%}
+    {% render 'kk-meta' %}
+    {%- liquid
+      assign f_body = settings.type_body_font
+      assign f_light = f_body | font_modify: 'weight', '300'
+      assign f_med = f_body | font_modify: 'weight', '500'
+    -%}
+    <style>
+      {{ f_body | font_face: font_display: 'swap' }}
+      {%- if f_light %}{{ f_light | font_face: font_display: 'swap' }}{% endif -%}
+      {%- if f_med %}{{ f_med | font_face: font_display: 'swap' }}{% endif %}
+      :root {
+        --font-body: {{ f_body.family }}, {{ f_body.fallback_families }};
+        --font-display: {{ f_body.family }}, {{ f_body.fallback_families }};
+      }
+    </style>
+    <script>
+      /* langue choisie (FR | EN) appliquée avant l'affichage, pour éviter un éclair dans l'autre langue */
+      (function () {
+        var d = document.documentElement, l = {{ request.locale.iso_code | json }}.indexOf('en') === 0 ? 'en' : 'fr';
+        try {
+          var q = new URLSearchParams(location.search).get('lang');
+          if (q === 'en' || q === 'fr') { l = q; localStorage.setItem('kokoon.lang', JSON.stringify(q)); }
+          else { var s = JSON.parse(localStorage.getItem('kokoon.lang') || 'null'); if (s === 'en' || s === 'fr') l = s; }
+        } catch (e) {}
+        d.setAttribute('data-lang', l); d.lang = l === 'en' ? 'en' : 'fr-CA'; d.classList.remove('no-js');
+      })();
+    </script>
+    {{ 'kokoon.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="tpl-{{ template.name }}{% if template.suffix %} tpl-{{ template.name }}-{{ template.suffix }}{% endif %}">
+    {% render 'kk-sprite' %}
+    <a id="skip" class="sr" href="#main"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    <div class="scrim" hidden></div>
+    {% render 'kk-bag' %}
+    {% render 'kk-sizes' %}
+    <div class="peek" aria-hidden="true">
+      <div class="ph"><i class="ph__mark"></i><i class="ph__mark"></i><i class="ph__mark"></i><i class="ph__mark"></i><div class="ph__txt"><b></b><span>4:5</span></div></div>
+    </div>
+    {% render 'kk-config' %}
+    <script src="{{ 'kokoon.js' | asset_url }}" defer></script>
+  </body>
+</html>

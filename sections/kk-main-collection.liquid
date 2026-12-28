@@ -1,0 +1,16 @@
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label">{{ shop.name }}</p><h1 class="h2">{{ collection.title | escape }}</h1>{%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}</div>
+  {%- paginate collection.products by 24 -%}
+    <div class="grid-p">
+      {%- for p in collection.products -%}
+        <a class="card-p" href="{{ p.url }}"><div class="card-p__m">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 600, 900', sizes: '(min-width: 820px) 33vw, 50vw' }}{%- else -%}<svg viewBox="0 0 900 1000" aria-hidden="true" style="position:absolute;inset:6%;fill:#F3F3F0"><use href="#kk-tee-back"/></svg>{%- endif -%}</div><div class="card-p__t"><span>{{ p.title | escape }}</span><span class="num">{{ p.price | money_without_trailing_zeros }}</span></div></a>
+      {%- else -%}
+        <p class="lead"><span data-l="fr">Rien ici pour l&#x27;instant.</span><span data-l="en">Nothing here yet.</span></p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}<div style="margin-top:40px">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Collection", "class": "kk-sec-collection", "settings": [] }
+{% endschema %}

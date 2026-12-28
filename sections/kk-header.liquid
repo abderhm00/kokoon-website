@@ -1,0 +1,77 @@
+{%- comment -%} En-tête : bande d'annonce (ouverture, mode test), menu, « kokoon. » au centre, FR | EN, panier. {%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign product_url = '/products/' | append: settings.product_handle
+  if settings.main_product != blank
+    assign product_url = settings.main_product.url
+  endif
+-%}
+<header class="hd">
+  {%- if section.settings.show_bar -%}
+    <div class="kk-bar" role="note">
+      <span class="kk-bar__dot" aria-hidden="true"></span>
+      <span class="kk-bar__t">{% render 'kk-t', fr: section.settings.bar_text, en: section.settings.bar_text_en %}</span>
+      {%- if settings.test_mode and section.settings.bar_test != blank -%}
+        <span class="kk-bar__test">{% render 'kk-t', fr: section.settings.bar_test, en: section.settings.bar_test_en %}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="wrap hd__in">
+    <button class="hd__menu" type="button" data-act="menu" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span><span data-l="fr">Menu</span><span data-l="en">Menu</span></span></button>
+    <a class="word hd__word" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'kk-wordmark' %}</a>
+    <div class="hd__r">
+      {% render 'kk-lang', class: 'hd__lang' %}
+      <span class="hd__sep" aria-hidden="true"></span>
+      <a class="hd__bag" href="{{ routes.cart_url }}" data-act="bag" aria-controls="bag">
+        <svg class="hd__bagi" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.2h10.8l-.9 9.6H5.5zM7.6 7.2V5.6a2.4 2.4 0 0 1 4.8 0v1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span class="hd__bagt"><span data-l="fr">Panier</span><span data-l="en">Bag</span></span>
+        <span class="hd__count" data-cart-count>({{ cart.item_count }})</span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap menu__top">
+    <button class="hd__menu" type="button" data-act="menu-close"><span><span data-l="fr">Fermer</span><span data-l="en">Close</span></span></button>
+    <span class="word hd__word" aria-hidden="true">{% render 'kk-wordmark' %}</span>
+    <span></span>
+  </div>
+  <div class="wrap" style="align-self:center">
+    <ul class="menu__list">
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <li><a href="{{ link.url }}"><span>{{ 'ABCDEFGHIJ' | slice: forloop.index0 }}</span><span>{{ link.title | escape }}</span></a></li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{{ product_url }}"><span>A</span><span><span data-l="fr">Le t-shirt</span><span data-l="en">The tee</span></span></a></li>
+        <li><a href="{{ routes.root_url }}#histoire"><span>B</span><span><span data-l="fr">L'histoire</span><span data-l="en">The story</span></span></a></li>
+        <li><a href="{{ routes.root_url }}#communaute"><span>C</span><span><span data-l="fr">La communauté</span><span data-l="en">The community</span></span></a></li>
+        <li><a href="{{ routes.root_url }}#questions"><span>D</span><span><span data-l="fr">Questions</span><span data-l="en">Questions</span></span></a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+  <div class="wrap">
+    <div class="menu__foot">
+      {% render 'kk-lang' %}
+      <div>
+        {%- if settings.instagram_url != blank -%}<a class="small" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+        {%- if shop.email != blank -%}<a class="small" href="mailto:{{ shop.email }}">{{ shop.email }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "En-tête KOKOON",
+  "class": "kk-sec-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu (facultatif)", "info": "Laisser vide pour le menu bilingue intégré : Le t-shirt, L'histoire, La communauté, Questions." },
+    { "type": "checkbox", "id": "show_bar", "label": "Afficher la bande d'annonce", "default": true },
+    { "type": "text", "id": "bar_text", "label": "Annonce (FR)", "default": "Ouverture mi-janvier 2027" },
+    { "type": "text", "id": "bar_text_en", "label": "Annonce (EN)", "default": "Opening mid-January 2027" },
+    { "type": "text", "id": "bar_test", "label": "Mention du mode test (FR)", "default": "Site en mode test : aucune commande n'est débitée", "info": "Visible seulement quand le mode test est activé (réglages du thème)." },
+    { "type": "text", "id": "bar_test_en", "label": "Mention du mode test (EN)", "default": "Test mode: no order is charged" }
+  ]
+}
+{% endschema %}

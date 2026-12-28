@@ -1,0 +1,72 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "KOKOON Monographie",
+    "theme_version": "1.0.0",
+    "theme_author": "KOKOON",
+    "theme_documentation_url": "https://kokoon.ca",
+    "theme_support_url": "https://kokoon.ca"
+  },
+  {
+    "name": "Boutique",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "test_mode",
+        "label": "Mode test",
+        "default": true,
+        "info": "Affiche les mentions grises : aucun paiement prélevé, aucune commande expédiée. À décocher à l'ouverture des ventes."
+      },
+      {
+        "type": "product",
+        "id": "main_product",
+        "label": "Le t-shirt (produit principal)"
+      },
+      {
+        "type": "text",
+        "id": "product_handle",
+        "label": "Identifiant du produit (si le produit n'est pas encore publié)",
+        "default": "t-shirt-away-from-my-old-self"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/kokoonsportswear/"
+      },
+      {
+        "type": "text",
+        "id": "instagram_handle",
+        "label": "Compte Instagram affiché",
+        "default": "@kokoonsportswear"
+      }
+    ]
+  },
+  {
+    "name": "Typographie",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Police",
+        "default": "inter_n4",
+        "info": "Les titres utilisent la même police, en léger (300)."
+      }
+    ]
+  },
+  {
+    "name": "Images",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Icône du site (favicon)"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image de partage (réseaux)"
+      }
+    ]
+  }
+]

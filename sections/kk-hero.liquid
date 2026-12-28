@@ -1,0 +1,63 @@
+{%- comment -%} Ouverture : grand titre, puis l'image de campagne en pleine largeur (sans effet de zoom). Textes FR et EN. {%- endcomment -%}
+{%- liquid
+  assign img = section.settings.image
+  assign product_url = '/products/' | append: settings.product_handle
+  if settings.main_product != blank
+    assign product_url = settings.main_product.url
+  endif
+-%}
+<section class="hero" aria-labelledby="h-hero-{{ section.id }}">
+  <div class="wrap hero__in">
+    {%- if section.settings.eyebrow != blank -%}<p class="label hero__fade">{% render 'kk-t', fr: section.settings.eyebrow, en: section.settings.eyebrow_en %}</p>{%- endif -%}
+    <h1 class="h1" id="h-hero-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en, dot: true, anim: true %}</h1>
+    {%- if section.settings.text != blank -%}<p class="lead hero__fade">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>{%- endif -%}
+    <div class="hero__acts hero__fade">
+      <a class="btn" href="{{ product_url }}" data-design-link>{% render 'kk-t', fr: section.settings.cta, en: section.settings.cta_en %} <span class="arrow" aria-hidden="true">→</span></a>
+      {%- if section.settings.cta2 != blank -%}<a class="link" href="{{ section.settings.cta2_link | default: '#histoire' }}">{% render 'kk-t', fr: section.settings.cta2, en: section.settings.cta2_en %}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="campaign" data-rv>
+    {%- if img != blank -%}
+      <figure style="--pos: {{ section.settings.focal | default: '50% 55%' }}">
+        {%- capture srcset -%}{%- for w in (1..8) -%}{%- assign px = '640,960,1280,1600,2000,2400,2880,3648' | split: ',' | slice: forloop.index0 | first | plus: 0 -%}{%- if px <= img.width -%}{{ img | image_url: width: px }} {{ px }}w,{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        <img class="campaign__img" src="{{ img | image_url: width: 2400 }}" srcset="{{ srcset | remove_last: ',' }}" sizes="100vw" width="{{ img.width }}" height="{{ img.height }}" loading="eager" fetchpriority="high" alt="{{ section.settings.alt | escape }}" data-en-alt="{{ section.settings.alt_en | default: section.settings.alt | escape }}">
+      </figure>
+    {%- elsif section.settings.asset != blank -%}
+      {%- assign a = section.settings.asset -%}
+      <figure style="--pos: {{ section.settings.focal | default: '50% 55%' }}">
+        <img class="campaign__img" src="{{ a | asset_img_url: '2400x' }}" srcset="{{ a | asset_img_url: '640x' }} 640w, {{ a | asset_img_url: '960x' }} 960w, {{ a | asset_img_url: '1280x' }} 1280w, {{ a | asset_img_url: '1600x' }} 1600w, {{ a | asset_img_url: '2000x' }} 2000w, {{ a | asset_img_url: '2400x' }} 2400w, {{ a | asset_img_url: '2880x' }} 2880w, {{ a | asset_url }} 3648w" sizes="100vw" width="3648" height="2052" loading="eager" fetchpriority="high" alt="{{ section.settings.alt | escape }}" data-en-alt="{{ section.settings.alt_en | default: section.settings.alt | escape }}">
+      </figure>
+    {%- else -%}
+      {% render 'kk-ph', title: section.settings.ph_title, title_en: section.settings.ph_title_en, meta: section.settings.ph_meta %}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ouverture",
+  "class": "kk-sec-hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre (FR)", "default": "Première série · Ouverture mi-janvier 2027" },
+    { "type": "text", "id": "eyebrow_en", "label": "Surtitre (EN)", "default": "First series · Opening mid-January 2027" },
+    { "type": "textarea", "id": "title", "label": "Titre (FR, une ligne par retour)", "default": "Porte ton\nprogrès." },
+    { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "Wear your\nprogress." },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Conçu et imprimé à Montréal." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "Designed and printed in Montreal." },
+    { "type": "text", "id": "cta", "label": "Bouton (FR)", "default": "Personnaliser le mien" },
+    { "type": "text", "id": "cta_en", "label": "Bouton (EN)", "default": "Make mine" },
+    { "type": "text", "id": "cta2", "label": "Lien secondaire (FR)", "default": "Voir l'histoire" },
+    { "type": "text", "id": "cta2_en", "label": "Lien secondaire (EN)", "default": "See the story" },
+    { "type": "url", "id": "cta2_link", "label": "Lien secondaire : adresse" },
+    { "type": "header", "content": "Image de campagne (16:9)" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Image fournie avec le thème", "default": "kokoon-hero-neige.jpg", "info": "Utilisée si aucune image n'est choisie ci-dessus." },
+    { "type": "text", "id": "alt", "label": "Description de l'image (FR)", "default": "Un homme en bonnet corail marche seul dans un champ de neige, de dos, le chiffre de son t-shirt KOKOON visible." },
+    { "type": "text", "id": "alt_en", "label": "Description de l'image (EN)", "default": "A man in a coral beanie walks alone across a snowfield, seen from behind, the number on his KOKOON tee visible." },
+    { "type": "text", "id": "focal", "label": "Point central (téléphone)", "default": "50% 55%", "info": "Position horizontale et verticale gardée au recadrage en 4:5." },
+    { "type": "text", "id": "ph_title", "label": "Texte de l'emplacement vide (FR)", "default": "Image de campagne" },
+    { "type": "text", "id": "ph_title_en", "label": "Texte de l'emplacement vide (EN)", "default": "Campaign image" },
+    { "type": "text", "id": "ph_meta", "label": "Détail de l'emplacement vide", "default": "Photo · 16:9 · 2400 × 1350" }
+  ],
+  "presets": [{ "name": "Ouverture" }]
+}
+{% endschema %}

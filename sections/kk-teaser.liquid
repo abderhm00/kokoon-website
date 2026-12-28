@@ -1,0 +1,59 @@
+{%- comment -%} La collection à venir : des cartes floutées en attendant les photos. Textes FR et EN. {%- endcomment -%}
+<section class="sec" id="{{ section.settings.anchor | default: 'bientot' }}" aria-labelledby="h-tz-{{ section.id }}">
+  <div class="wrap">
+    <div class="open">
+      <div class="open__l" data-rv>
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p>
+        <h2 class="h2" id="h-tz-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2>
+      </div>
+      <div class="open__r" data-rv>
+        <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
+        {%- if settings.instagram_url != blank -%}<p><a class="link" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.cta, en: section.settings.cta_en %} <span class="arrow" aria-hidden="true">→</span></a></p>{%- endif -%}
+      </div>
+    </div>
+    <div class="teaser" data-rv>
+      {%- for block in section.blocks -%}
+        <div class="teaser__c" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: class: 'teaser__img', loading: 'lazy', alt: '' }}
+          {%- else -%}
+            {% render 'kk-ph', title: '', meta: '' %}
+          {%- endif -%}
+          <div class="teaser__m"><span>{% render 'kk-t', fr: block.settings.name, en: block.settings.name_en %}</span><span>{% render 'kk-t', fr: block.settings.when, en: block.settings.when_en %}</span></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection à venir",
+  "class": "kk-sec-teaser",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "bientot" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "Bientôt" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "Coming soon" },
+    { "type": "textarea", "id": "title", "label": "Titre (FR)", "default": "Une grosse\ncollection arrive." },
+    { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "A big collection\nis coming." },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "La première série n'est que le début. Le reste se prépare dans le cocon, pour l'hiver et pour l'entraînement." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "The first series is only the beginning. The rest is taking shape in the cocoon, for winter and for training." },
+    { "type": "text", "id": "cta", "label": "Lien (FR)", "default": "La voir en premier sur Instagram" },
+    { "type": "text", "id": "cta_en", "label": "Lien (EN)", "default": "See it first on Instagram" }
+  ],
+  "blocks": [
+    { "type": "piece", "name": "Pièce", "settings": [
+      { "type": "text", "id": "name", "label": "Nom (FR)", "default": "Pièce 01" },
+      { "type": "text", "id": "name_en", "label": "Nom (EN)" },
+      { "type": "text", "id": "when", "label": "Mention (FR)", "default": "Bientôt" },
+      { "type": "text", "id": "when_en", "label": "Mention (EN)", "default": "Soon" },
+      { "type": "image_picker", "id": "image", "label": "Image (affichée floutée)" }
+    ] }
+  ],
+  "presets": [{ "name": "Collection à venir", "blocks": [
+    { "type": "piece", "settings": { "name": "Pièce 01", "name_en": "Piece 01", "when": "Bientôt", "when_en": "Soon" } },
+    { "type": "piece", "settings": { "name": "Pièce 02", "name_en": "Piece 02", "when": "Bientôt", "when_en": "Soon" } },
+    { "type": "piece", "settings": { "name": "Pièce 03", "name_en": "Piece 03", "when": "Bientôt", "when_en": "Soon" } }
+  ] }]
+}
+{% endschema %}
