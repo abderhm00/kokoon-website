@@ -1,0 +1,9 @@
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label">{{ shop.name }}</p><h1 class="h2">Collections</h1></div>
+  <ul class="results">
+    {%- for c in collections -%}<li><a href="{{ c.url }}"><span>{{ c.title | escape }}</span><span class="small">{{ c.products_count }}</span></a></li>{%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Collections", "class": "kk-sec-list-collections", "settings": [] }
+{% endschema %}

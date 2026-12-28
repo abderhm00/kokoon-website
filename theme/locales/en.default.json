@@ -1,0 +1,115 @@
+{
+  "general": {
+    "menu": "Menu",
+    "close": "Close",
+    "bag": "Bag",
+    "home": "Home",
+    "page": "Page {{ page }}"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "menu": {
+    "tee": "The tee",
+    "story": "The story",
+    "community": "The community",
+    "faq": "Questions"
+  },
+  "footer": {
+    "shop": "Shop",
+    "help": "Help",
+    "legal": "Legal",
+    "follow": "Follow",
+    "write": "Write to us"
+  },
+  "product": {
+    "drag": "Drag to turn",
+    "sign": "Sign",
+    "lost": "Kilos lost",
+    "gained": "Gained",
+    "number": "Your number",
+    "unit": "Unit",
+    "color": "Colour",
+    "size": "Size",
+    "add": "Add to bag",
+    "view": "View",
+    "back": "Back",
+    "front": "Front"
+  },
+  "colors": {
+    "blanc": "White",
+    "gris": "Heather grey",
+    "noir": "Black"
+  },
+  "sizes": {
+    "title": "Size guide",
+    "size": "Size",
+    "chest": "Chest (cm)",
+    "length": "Length (cm)",
+    "sleeve": "Sleeve (cm)",
+    "note": "Provisional guide: measurements will be published with the final tees, taken flat. The cut is oversized: take your usual size for a loose look."
+  },
+  "cart": {
+    "title": "Your bag",
+    "update": "Update"
+  },
+  "collection": {
+    "empty": "Nothing here yet.",
+    "all": "Collections"
+  },
+  "search": {
+    "label": "Search",
+    "title": "Search",
+    "placeholder": "A product, a question…",
+    "go": "Search",
+    "none": "No results."
+  },
+  "notfound": {
+    "title": "This page does not exist.",
+    "text": "Maybe it left its old self behind.",
+    "back": "Back to home"
+  },
+  "password": {
+    "enter": "Enter with a password",
+    "label": "Password",
+    "go": "Enter",
+    "made": "Designed and printed in Montreal"
+  },
+  "giftcard": {
+    "expired": "This gift card is no longer valid."
+  },
+  "js": {
+    "bag_empty": "Your bag is empty.",
+    "see_tee": "See the tee",
+    "qty": "Quantity",
+    "less": "Remove one",
+    "more": "Add one",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping calculated at checkout.",
+    "test_cart": "Test mode: checkout works, but no payment is taken and nothing ships. Choose “Commande test (aucun paiement)”.",
+    "checkout": "Checkout",
+    "add_cta": "Add to bag · {price}",
+    "adding": "Adding…",
+    "added": "Added to bag",
+    "pick_size": "Choose your size",
+    "unavailable": "This combination is not available.",
+    "add_error": "Could not add to bag. Please try again.",
+    "anon": "Anonymous",
+    "consent_yes": "Yes",
+    "feed_minus": "lost",
+    "feed_plus": "gained",
+    "like": "Like",
+    "at_back": "Back",
+    "at_color": "Tee",
+    "at_size": "Size",
+    "at_file": "File"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Thanks, your message was sent. We will reply soon."
+  }
+}

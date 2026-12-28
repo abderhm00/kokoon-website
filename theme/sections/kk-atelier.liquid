@@ -1,0 +1,38 @@
+{%- comment -%}
+  L'atelier (/?view=atelier&c=noir&s=moins&n=25&u=kg) : refait le fichier d'impression d'une commande,
+  à 25 cm de large et 300 dpi, avec le même générateur que le site. Page non indexée. Textes FR et EN.
+{%- endcomment -%}
+<section class="wrap" data-kk-atelier>
+  <div class="atelier">
+    <div class="atelier__p" data-atelier-preview style="--tee:#F3F3F0"></div>
+    <div class="pdp__info" style="gap:28px">
+      <div class="pdp__head">
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p>
+        <h1 class="h3">{% render 'kk-t', fr: section.settings.title, en: section.settings.title_en %}</h1>
+        <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
+      </div>
+      <dl class="facts" data-atelier-info></dl>
+      <button class="btn btn--wide" type="button" data-atelier-dl>{% render 'kk-t', fr: section.settings.button, en: section.settings.button_en %}</button>
+      <p class="kk-test">{% render 'kk-t', fr: section.settings.note, en: section.settings.note_en %}</p>
+    </div>
+  </div>
+  <div style="height:var(--sec)"></div>
+</section>
+{% schema %}
+{
+  "name": "Atelier d'impression",
+  "class": "kk-sec-atelier",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "Atelier" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "Workshop" },
+    { "type": "text", "id": "title", "label": "Titre (FR)", "default": "Fichier d'impression" },
+    { "type": "text", "id": "title_en", "label": "Titre (EN)", "default": "Print file" },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Le dos de cette commande, au format exact pour Art Press Zone : PNG transparent, 25 cm de large, 300 dpi." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "The back print of this order, in the exact format for Art Press Zone: transparent PNG, 25 cm wide, 300 dpi." },
+    { "type": "text", "id": "button", "label": "Bouton (FR)", "default": "Télécharger le PNG" },
+    { "type": "text", "id": "button_en", "label": "Bouton (EN)", "default": "Download the PNG" },
+    { "type": "textarea", "id": "note", "label": "Note (FR)", "default": "Même fichier que celui joint à la commande. Les couleurs de l'encadré et du texte suivent la couleur du t-shirt." },
+    { "type": "textarea", "id": "note_en", "label": "Note (EN)", "default": "Same file as the one attached to the order. The box and text colours follow the tee colour." }
+  ]
+}
+{% endschema %}

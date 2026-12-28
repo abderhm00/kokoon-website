@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "kk-product",
+      "settings": {},
+      "blocks": {
+        "a1": { "type": "acc", "settings": { "title": "Description", "title_en": "Description", "text": "<p>Un t-shirt oversize pour s'entraîner : épaules tombantes, col côtelé, coton épais. La composition exacte et le grammage seront publiés avec les t-shirts finaux.</p>", "text_en": "<p>An oversized tee for training: dropped shoulders, ribbed collar, thick cotton. The exact composition and fabric weight will be published with the final tees.</p>" } },
+        "a2": { "type": "acc", "settings": { "title": "Impression", "title_en": "Print", "text": "<p>Impression DTF faite à Montréal, pressée à la main, une commande à la fois. Ton chiffre est imprimé tel que tu l'as écrit : 25 cm de large, centré entre les omoplates.</p>", "text_en": "<p>DTF print made in Montreal, pressed by hand, one order at a time. Your number is printed exactly as you typed it: 25 cm wide, centred between the shoulder blades.</p>" } },
+        "a3": { "type": "acc", "settings": { "title": "Entretien", "title_en": "Care", "text": "<p>Lave-le à l'envers, à l'eau froide, sans assouplissant. Pas de sèche-linge à haute température, pas de fer sur l'impression.</p>", "text_en": "<p>Wash it inside out, in cold water, without fabric softener. No high-heat dryer, no iron on the print.</p>" } },
+        "a4": { "type": "acc", "settings": { "title": "Livraison et retours", "title_en": "Shipping and returns", "text": "<p>Livraison au Canada ; les délais et les frais sont affichés avant le paiement. Imprimé à ton chiffre : pas de retour pour un changement d'avis. Un t-shirt défectueux ou mal imprimé est remplacé ou remboursé, comme le prévoit la loi.</p>", "text_en": "<p>Shipping within Canada; delivery times and costs are shown before payment. Printed with your number: no returns for a change of mind. A defective or misprinted tee is replaced or refunded, as the law provides.</p>" } }
+      },
+      "block_order": ["a1", "a2", "a3", "a4"]
+    },
+    "faq": {
+      "type": "kk-faq",
+      "settings": { "label": "Questions", "label_en": "Questions", "title": "Avant de commander.", "title_en": "Before you order." },
+      "blocks": {
+        "q2": { "type": "q", "settings": { "q": "Je peux commander maintenant ?", "q_en": "Can I order now?", "a": "<p>Pas encore. Le site est en mode test : tu peux tout essayer, mais aucun montant n'est débité et rien n'est expédié. Ouverture mi-janvier 2027.</p>", "a_en": "<p>Not yet. The site is in test mode: you can try everything, but nothing is charged and nothing ships. Opening mid-January 2027.</p>" } },
+        "q3": { "type": "q", "settings": { "q": "Comment marche le chiffre au dos ?", "q_en": "How does the number on the back work?", "a": "<p>Tu choisis le signe (− pour les kilos perdus, + pour les kilos pris), ton chiffre (1 à 3 chiffres) et l'unité, kg ou lbs. On imprime exactement ce que tu vois.</p>", "a_en": "<p>You choose the sign (− for kilos lost, + for kilos gained), your number (1 to 3 digits) and the unit, kg or lbs. We print exactly what you see.</p>" } },
+        "q4": { "type": "q", "settings": { "q": "Quelle taille prendre ?", "q_en": "Which size should I take?", "a": "<p>La coupe est oversize : prends ta taille habituelle pour un look ample. Le guide des tailles détaillé arrive avec les mesures finales.</p>", "a_en": "<p>The cut is oversized: take your usual size for a loose look. The detailed size guide comes with the final measurements.</p>" } }
+      },
+      "block_order": ["q2", "q3", "q4"]
+    }
+  },
+  "order": ["main", "faq"]
+}

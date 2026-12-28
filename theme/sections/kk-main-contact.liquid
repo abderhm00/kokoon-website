@@ -1,0 +1,17 @@
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label">{{ shop.name }}</p><h1 class="h2">{{ page.title | escape }}</h1></div>
+  {%- if page.content != blank -%}<div class="rte" style="margin-bottom:40px">{{ page.content }}</div>{%- endif -%}
+  {%- form 'contact', class: 'kk-contact' -%}
+    {%- if form.posted_successfully? -%}<p class="lead"><span data-l="fr">Merci, ton message est envoyé. On te répond vite.</span><span data-l="en">Thanks, your message was sent. We will reply soon.</span></p>{%- endif -%}
+    {{ form.errors | default_errors }}
+    <div style="display:grid;gap:22px;max-width:560px">
+      <label class="small"><span data-l="fr">Nom</span><span data-l="en">Name</span><input class="kk-field" style="width:100%" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label class="small"><span data-l="fr">Courriel</span><span data-l="en">Email</span><input class="kk-field" style="width:100%" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      <label class="small">Message<textarea class="kk-field" style="width:100%;height:140px;padding-top:10px" name="contact[body]" required>{{ form.body }}</textarea></label>
+      <button class="btn" type="submit" style="justify-self:start"><span data-l="fr">Envoyer</span><span data-l="en">Send</span></button>
+    </div>
+  {%- endform -%}
+</section>
+{% schema %}
+{ "name": "Contact", "class": "kk-sec-contact", "settings": [] }
+{% endschema %}

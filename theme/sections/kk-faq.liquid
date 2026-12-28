@@ -1,0 +1,40 @@
+{%- comment -%} Questions. Textes FR et EN. {%- endcomment -%}
+<section class="sec" id="{{ section.settings.anchor | default: 'questions' }}" aria-labelledby="h-faq-{{ section.id }}">
+  <div class="wrap">
+    <div class="open" style="align-items:start">
+      <div class="open__l" data-rv>
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p>
+        <h2 class="h2" id="h-faq-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en, dot: true %}</h2>
+      </div>
+      <div class="open__r" data-rv>
+        <div class="faq">
+          {%- for block in section.blocks -%}
+            <details{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{% render 'kk-t', fr: block.settings.q, en: block.settings.q_en %}<i aria-hidden="true"></i></summary><div class="rte" style="padding:0 40px 26px 0">{% render 'kk-t', fr: block.settings.a, en: block.settings.a_en, rich: true %}</div></details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Questions",
+  "class": "kk-sec-faq",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "questions" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "Avant de commander" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "Before you order" },
+    { "type": "text", "id": "title", "label": "Titre (FR)", "default": "Questions." },
+    { "type": "text", "id": "title_en", "label": "Titre (EN)", "default": "Questions." }
+  ],
+  "blocks": [
+    { "type": "q", "name": "Question", "settings": [
+      { "type": "text", "id": "q", "label": "Question (FR)", "default": "Question ?" },
+      { "type": "text", "id": "q_en", "label": "Question (EN)" },
+      { "type": "richtext", "id": "a", "label": "Réponse (FR)", "default": "<p>Réponse.</p>" },
+      { "type": "richtext", "id": "a_en", "label": "Réponse (EN)" }
+    ] }
+  ],
+  "presets": [{ "name": "Questions" }]
+}
+{% endschema %}

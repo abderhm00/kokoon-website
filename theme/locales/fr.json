@@ -1,0 +1,115 @@
+{
+  "general": {
+    "menu": "Menu",
+    "close": "Fermer",
+    "bag": "Panier",
+    "home": "Accueil",
+    "page": "Page {{ page }}"
+  },
+  "a11y": {
+    "skip": "Aller au contenu"
+  },
+  "menu": {
+    "tee": "Le t-shirt",
+    "story": "L'histoire",
+    "community": "La communauté",
+    "faq": "Questions"
+  },
+  "footer": {
+    "shop": "Boutique",
+    "help": "Aide",
+    "legal": "Légal",
+    "follow": "Suivre",
+    "write": "Nous écrire"
+  },
+  "product": {
+    "drag": "Glisse pour tourner",
+    "sign": "Signe",
+    "lost": "Kilos perdus",
+    "gained": "Pris",
+    "number": "Ton chiffre",
+    "unit": "Unité",
+    "color": "Couleur",
+    "size": "Taille",
+    "add": "Ajouter au panier",
+    "view": "Vue",
+    "back": "Dos",
+    "front": "Face"
+  },
+  "colors": {
+    "blanc": "Blanc",
+    "gris": "Gris chiné",
+    "noir": "Noir"
+  },
+  "sizes": {
+    "title": "Guide des tailles",
+    "size": "Taille",
+    "chest": "Poitrine (cm)",
+    "length": "Longueur (cm)",
+    "sleeve": "Manche (cm)",
+    "note": "Guide provisoire : les mesures seront publiées avec les t-shirts finaux, prises à plat. La coupe est oversize : prends ta taille habituelle pour un look ample."
+  },
+  "cart": {
+    "title": "Ton panier",
+    "update": "Mettre à jour"
+  },
+  "collection": {
+    "empty": "Rien ici pour l'instant.",
+    "all": "Collections"
+  },
+  "search": {
+    "label": "Recherche",
+    "title": "Rechercher",
+    "placeholder": "Un produit, une question…",
+    "go": "Chercher",
+    "none": "Aucun résultat."
+  },
+  "notfound": {
+    "title": "Cette page n'existe pas.",
+    "text": "Elle a peut-être quitté son ancien soi.",
+    "back": "Retour à l'accueil"
+  },
+  "password": {
+    "enter": "Accès avec mot de passe",
+    "label": "Mot de passe",
+    "go": "Entrer",
+    "made": "Conçu et imprimé à Montréal"
+  },
+  "giftcard": {
+    "expired": "Cette carte-cadeau n'est plus valide."
+  },
+  "js": {
+    "bag_empty": "Ton panier est vide.",
+    "see_tee": "Voir le t-shirt",
+    "qty": "Quantité",
+    "less": "Enlever un",
+    "more": "Ajouter un",
+    "remove": "Retirer",
+    "subtotal": "Sous-total",
+    "taxes_note": "Taxes et livraison calculées à la caisse.",
+    "test_cart": "Mode test : la caisse fonctionne, mais aucun paiement n'est prélevé et rien n'est expédié. Choisis « Commande test (aucun paiement) ».",
+    "checkout": "Passer à la caisse",
+    "add_cta": "Ajouter au panier · {price}",
+    "adding": "Ajout…",
+    "added": "Ajouté au panier",
+    "pick_size": "Choisis ta taille",
+    "unavailable": "Cette combinaison n'est pas disponible.",
+    "add_error": "Impossible d'ajouter au panier. Réessaie dans un instant.",
+    "anon": "Anonyme",
+    "consent_yes": "Oui",
+    "feed_minus": "a perdu",
+    "feed_plus": "a pris",
+    "like": "J'aime",
+    "at_back": "Dos",
+    "at_color": "T-shirt",
+    "at_size": "Format",
+    "at_file": "Fichier"
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "Courriel",
+    "message": "Message",
+    "send": "Envoyer",
+    "sent": "Merci, ton message est envoyé. On te répond vite."
+  }
+}

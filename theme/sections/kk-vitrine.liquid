@@ -1,0 +1,67 @@
+{%- comment -%} Le produit : le t-shirt (3D, ou aperçu 2D), « Essaie ton chiffre », trois pastilles de couleur. Textes FR et EN. {%- endcomment -%}
+{%- liquid
+  assign product_url = '/products/' | append: settings.product_handle
+  if settings.main_product != blank
+    assign product_url = settings.main_product.url
+  endif
+-%}
+<section class="sec" id="{{ section.settings.anchor | default: 'le-t-shirt' }}" aria-labelledby="h-prod-{{ section.id }}" data-kk-config>
+  <div class="wrap">
+    <div class="open">
+      <div class="open__l" data-rv>
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p>
+        <h2 class="h2" id="h-prod-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2>
+      </div>
+      <div class="open__r" data-rv>
+        <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
+        <p><a class="link" href="{{ product_url }}" data-design-link>{% render 'kk-t', fr: section.settings.link, en: section.settings.link_en %} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+    <div class="vitrine" data-rv>
+      {% render 'kk-stage', label: section.settings.stage_label, label_en: section.settings.stage_label_en %}
+      <div class="vitrine__bar">
+        <span class="label vitrine__hint"><svg viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 6h28M5 2 1 6l4 4M25 2l4 4-4 4"/></svg><span data-l="fr">Glisse pour tourner</span><span data-l="en">Drag to turn</span></span>
+        <button type="button" class="stage__note" data-kk-note data-side="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span data-note="back"><span data-l="fr">Ton chiffre est au dos</span><span data-l="en">Your number is on the back</span></span><span data-note="front"><span data-l="fr">Ton chiffre est devant</span><span data-l="en">Your number is on the front</span></span></button>
+        <div class="tryit">
+          <span class="label">{% render 'kk-t', fr: section.settings.try, en: section.settings.try_en %}</span>
+          <div class="seg" role="group" aria-label="Signe" data-en-aria-label="Sign">
+            <button type="button" data-set="sign" data-v="-" aria-pressed="true" aria-label="Perdu" data-en-aria-label="Lost">−</button>
+            <button type="button" data-set="sign" data-v="+" aria-pressed="false" aria-label="Pris" data-en-aria-label="Gained">+</button>
+          </div>
+          <input class="numin" data-num type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="25" aria-label="Ton chiffre (1 à 3 chiffres)" data-en-aria-label="Your number (1 to 3 digits)">
+          <div class="seg" role="group" aria-label="Unité" data-en-aria-label="Unit">
+            <button type="button" data-set="unit" data-v="KG" aria-pressed="true">kg</button>
+            <button type="button" data-set="unit" data-v="LBS" aria-pressed="false">lbs</button>
+          </div>
+          <div class="sw" role="group" aria-label="Couleur du t-shirt" data-en-aria-label="Tee colour">
+            <button type="button" class="sw__b" data-set="colorway" data-v="blanc" aria-pressed="true" aria-label="Blanc" data-en-aria-label="White" style="--c:#F3F3F0"></button>
+            <button type="button" class="sw__b" data-set="colorway" data-v="gris" aria-pressed="false" aria-label="Gris chiné" data-en-aria-label="Heather grey" style="--c:#A3A5A8"></button>
+            <button type="button" class="sw__b" data-set="colorway" data-v="noir" aria-pressed="false" aria-label="Noir" data-en-aria-label="Black" style="--c:#141416"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Le t-shirt (3D)",
+  "class": "kk-sec-vitrine",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "le-t-shirt" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "Le produit" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "The product" },
+    { "type": "textarea", "id": "title", "label": "Titre (FR)", "default": "Un t-shirt.\nTon chiffre." },
+    { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "One tee.\nYour number." },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Un t-shirt oversize, épais, coupé pour s'entraîner. Au dos, ton chiffre : les kilos perdus, ou ceux que tu as pris. Tu le choisis, on l'imprime." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "A thick, oversized tee cut for training. On the back, your number: the kilos you lost, or the ones you gained. You choose it, we print it." },
+    { "type": "text", "id": "link", "label": "Lien (FR)", "default": "Personnaliser le mien" },
+    { "type": "text", "id": "link_en", "label": "Lien (EN)", "default": "Make mine" },
+    { "type": "text", "id": "try", "label": "Invitation (FR)", "default": "Essaie ton chiffre" },
+    { "type": "text", "id": "try_en", "label": "Invitation (EN)", "default": "Try your number" },
+    { "type": "text", "id": "stage_label", "label": "Description pour les lecteurs d'écran (FR)", "default": "Le t-shirt KOKOON, avec ton chiffre au dos. Glisse pour le tourner." },
+    { "type": "text", "id": "stage_label_en", "label": "Description pour les lecteurs d'écran (EN)", "default": "The KOKOON tee, with your number on the back. Drag to turn it." }
+  ],
+  "presets": [{ "name": "Le t-shirt (3D)" }]
+}
+{% endschema %}

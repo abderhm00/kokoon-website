@@ -1,0 +1,14 @@
+{%- comment -%}
+  La scène du t-shirt : aperçu 2D immédiat (silhouette tracée sur le modèle 3D + vrai dos imprimé),
+  remplacé par le t-shirt 3D quand il est chargé. Le bouton « Tourner » montre l'autre côté (alternative au glisser) ; la mention
+  « Ton chiffre est au dos » (sous l'image, dans la section) apparaît quand on regarde le côté sans impression. Paramètres : label et label_en (texte pour les lecteurs d'écran).
+{%- endcomment -%}
+<div class="vitrine__stage" data-kk-stage>
+  <div class="stage__floor"></div>
+  <div class="tee2d" data-face="back" style="--tee:#F3F3F0">
+    <svg class="tee2d__svg" viewBox="0 0 900 1000" aria-hidden="true" focusable="false"><use class="tee2d__b" href="#kk-tee-back"/><use class="tee2d__f" href="#kk-tee-front"/></svg>
+    <canvas class="tee2d__print" width="400" height="450" aria-hidden="true"></canvas>
+  </div>
+  <div class="stage3d" role="img" aria-label="{{ label | escape }}" data-en-aria-label="{{ label_en | default: label | escape }}"></div>
+  <button type="button" class="stage__turn" data-kk-turn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span data-l="fr">Tourner</span><span data-l="en">Turn</span></button>
+</div>

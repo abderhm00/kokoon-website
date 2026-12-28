@@ -1,0 +1,50 @@
+{%- comment -%} L'histoire du cocon : la page passe de la neige à la nuit au cocon, puis revient à la lumière. Textes FR et EN. {%- endcomment -%}
+<section class="meta" id="{{ section.settings.anchor | default: 'histoire' }}" aria-label="{{ section.settings.label | escape }}" data-en-aria-label="{{ section.settings.label_en | default: section.settings.label | escape }}">
+  <div class="meta__pin">
+    <canvas class="meta__aurora" aria-hidden="true"></canvas>
+    <canvas class="meta__cv" aria-hidden="true"></canvas>
+    <div class="wrap meta__top">
+      <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %}</p>
+      <p class="meta__steps" aria-hidden="true">
+        {%- for block in section.blocks -%}<span data-step="{{ forloop.index0 }}"{% if forloop.first %} class="is-on"{% endif %}>{% render 'kk-t', fr: block.settings.step, en: block.settings.step_en %}</span>{%- endfor -%}
+      </p>
+    </div>
+    <div class="wrap meta__caps">
+      {%- for block in section.blocks -%}
+        <div class="meta__cap{% if forloop.first %} is-on{% endif %}" data-cap="{{ forloop.index0 }}"{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+          <h2 class="h2">{% render 'kk-title', fr: block.settings.title, en: block.settings.title_en, dot: true %}</h2>
+          <p>{% render 'kk-t', fr: block.settings.text, en: block.settings.text_en %}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="meta__bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "L'histoire du cocon",
+  "class": "kk-sec-story",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "histoire" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "L'histoire du cocon" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "The cocoon story" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Étape", "settings": [
+      { "type": "text", "id": "step", "label": "Nom de l'étape (FR)", "default": "Chenille" },
+      { "type": "text", "id": "step_en", "label": "Nom de l'étape (EN)" },
+      { "type": "text", "id": "title", "label": "Titre (FR)", "default": "Ça commence lentement." },
+      { "type": "text", "id": "title_en", "label": "Titre (EN)" },
+      { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Une chenille de l'Arctique avance dans le froid." },
+      { "type": "textarea", "id": "text_en", "label": "Texte (EN)" }
+    ] }
+  ],
+  "presets": [{ "name": "L'histoire du cocon", "blocks": [
+    { "type": "step", "settings": { "step": "Chenille", "step_en": "Caterpillar", "title": "Ça commence lentement.", "title_en": "It starts slowly.", "text": "Une chenille de l'Arctique, Gynaephora groenlandica, avance dans le froid.", "text_en": "An Arctic caterpillar, Gynaephora groenlandica, moves forward in the cold." } },
+    { "type": "step", "settings": { "step": "Gel", "step_en": "Freeze", "title": "L'hiver arrive. Elle gèle.", "title_en": "Winter comes. It freezes.", "text": "Jusqu'à −70 °C. Elle ne bouge plus. Elle attend, et elle tient.", "text_en": "Down to −70 °C. It stops moving. It waits, and it holds on." } },
+    { "type": "step", "settings": { "step": "Cocon", "step_en": "Cocoon", "title": "Puis elle se fait un cocon.", "title_en": "Then it builds a cocoon.", "text": "Après des hivers d'effort, parfois sept, elle se tisse un cocon. C'est là que tout change, sans que personne ne le voie.", "text_en": "After winters of effort, sometimes seven, it spins a cocoon. That is where everything changes, with no one watching." } },
+    { "type": "step", "settings": { "step": "Papillon", "step_en": "Butterfly", "title": "Un jour, ça se voit.", "title_en": "One day, it shows.", "text": "Elle en sort papillon. KOKOON vient de là. Ton chiffre aussi.", "text_en": "It comes out a butterfly. That is where KOKOON comes from. Your number too." } }
+  ] }]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label"><span data-l="fr">Recherche</span><span data-l="en">Search</span></p><h1 class="h2"><span data-l="fr">Rechercher</span><span data-l="en">Search</span></h1></div>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="searchf">
+    <label class="sr" for="q"><span data-l="fr">Rechercher</span><span data-l="en">Search</span></label>
+    <input class="kk-field" id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Un produit, une question…" data-en-placeholder="A product, a question…">
+    <button class="btn" type="submit"><span data-l="fr">Chercher</span><span data-l="en">Search</span></button>
+  </form>
+  {%- if search.performed -%}
+    <ul class="results">
+      {%- for r in search.results -%}<li><a href="{{ r.url }}"><span>{{ r.title | escape }}</span>{%- if r.price -%}<span class="num">{{ r.price | money_without_trailing_zeros }}</span>{%- endif -%}</a></li>{%- else -%}<li><p class="lead" style="padding:20px 0"><span data-l="fr">Aucun résultat.</span><span data-l="en">No results.</span></p></li>{%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Recherche", "class": "kk-sec-search", "settings": [] }
+{% endschema %}

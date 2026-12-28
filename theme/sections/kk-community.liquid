@@ -1,0 +1,54 @@
+{%- comment -%}
+  La communauté : les derniers résultats des clients qui ont accepté de les afficher (pseudo + chiffre).
+  Tant que les ventes ne sont pas ouvertes, le fil est une démo, clairement indiquée. Textes FR et EN.
+{%- endcomment -%}
+<section class="sec" id="{{ section.settings.anchor | default: 'communaute' }}" aria-labelledby="h-com-{{ section.id }}" data-kk-community>
+  <div class="wrap">
+    <div class="open" style="align-items:start">
+      <div class="open__l" data-rv>
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %} {% if section.settings.demo %}<span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</p>
+        <h2 class="h2" id="h-com-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2>
+        <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
+        {%- if settings.instagram_url != blank -%}
+          <p><a class="link" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.ig_label, en: section.settings.ig_label_en %} {{ settings.instagram_handle | escape }} <span class="arrow" aria-hidden="true">→</span></a></p>
+        {%- endif -%}
+      </div>
+      <div class="open__r" data-rv style="align-content:start">
+        <div class="feed__top">
+          <span class="label">{% render 'kk-t', fr: section.settings.feed_label, en: section.settings.feed_label_en %}{% if section.settings.demo %} · <span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</span>
+          <div class="seg" role="group" aria-label="Unité" data-en-aria-label="Unit">
+            <button type="button" data-unit="kg" aria-pressed="true">kg</button>
+            <button type="button" data-unit="lbs" aria-pressed="false">lbs</button>
+          </div>
+        </div>
+        <ul class="feed" data-feed aria-live="off"></ul>
+        <p class="kk-test feed__note">{% render 'kk-t', fr: section.settings.note, en: section.settings.note_en %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "La communauté",
+  "class": "kk-sec-community",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Ancre", "default": "communaute" },
+    { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "La communauté" },
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "The community" },
+    { "type": "textarea", "id": "title", "label": "Titre (FR)", "default": "Acheteurs\nrécents." },
+    { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "Recent\nbuyers." },
+    { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Chaque t-shirt porte un vrai chiffre. Avec leur accord, on affiche ici les derniers résultats de nos clients : un pseudo et un chiffre, jamais un nom." },
+    { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "Every tee carries a real number. With their consent, we show our customers' latest results here: a username and a number, never a name." },
+    { "type": "text", "id": "feed_label", "label": "Titre du fil (FR)", "default": "Derniers résultats" },
+    { "type": "text", "id": "feed_label_en", "label": "Titre du fil (EN)", "default": "Latest results" },
+    { "type": "checkbox", "id": "demo", "label": "Mode démo (pseudos et chiffres inventés)", "default": true },
+    { "type": "text", "id": "demo_label", "label": "Étiquette démo (FR)", "default": "Démo · commandes test" },
+    { "type": "text", "id": "demo_label_en", "label": "Étiquette démo (EN)", "default": "Demo · test orders" },
+    { "type": "text", "id": "note", "label": "Note sous le fil (FR)", "default": "Démo : les pseudos et les chiffres sont inventés tant que les ventes ne sont pas ouvertes. Plus tard, seuls les clients qui l'acceptent au moment de commander y apparaîtront." },
+    { "type": "text", "id": "note_en", "label": "Note sous le fil (EN)", "default": "Demo: usernames and numbers are made up until sales open. Later, only customers who agree to it when they order will appear here." },
+    { "type": "text", "id": "ig_label", "label": "Lien Instagram (FR)", "default": "Suivre" },
+    { "type": "text", "id": "ig_label_en", "label": "Lien Instagram (EN)", "default": "Follow" }
+  ],
+  "presets": [{ "name": "La communauté" }]
+}
+{% endschema %}

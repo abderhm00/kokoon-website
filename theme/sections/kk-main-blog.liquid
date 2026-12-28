@@ -1,0 +1,10 @@
+<section class="wrap main-pg">
+  <div class="main-pg__h"><p class="label">{{ shop.name }}</p><h1 class="h2">{{ blog.title | escape }}</h1></div>
+  {%- paginate blog.articles by 12 -%}
+    <ul class="results">{%- for a in blog.articles -%}<li><a href="{{ a.url }}"><span>{{ a.title | escape }}</span><span class="small">{{ a.published_at | date: format: 'date' }}</span></a></li>{%- endfor -%}</ul>
+    {%- if paginate.pages > 1 -%}<div style="margin-top:40px">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Journal", "class": "kk-sec-blog", "settings": [] }
+{% endschema %}

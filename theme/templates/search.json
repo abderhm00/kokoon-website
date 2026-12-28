@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "kk-main-search", "settings": {} } },
+  "order": ["main"]
+}

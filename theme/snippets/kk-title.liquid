@@ -1,0 +1,16 @@
+{%- comment -%}
+  Titre bilingue sur plusieurs lignes (une ligne par retour), avec le point bleu glace final si dot est vrai.
+  Paramètres : fr, en, dot, anim (une span de plus par ligne pour l'animation d'ouverture).
+{%- endcomment -%}
+{%- assign langs = 'fr,en' | split: ',' -%}
+{%- for lg in langs -%}
+  {%- if lg == 'fr' -%}{%- assign src = fr -%}{%- else -%}{%- assign src = en | default: fr -%}{%- endif -%}
+  {%- assign parts = src | newline_to_br | split: '<br />' -%}
+  <span data-l="{{ lg }}">
+    {%- for line in parts -%}
+      {%- assign l = line | strip -%}
+      {%- capture body -%}{%- if dot and forloop.last and l contains '.' -%}{{ l | remove_last: '.' | escape }}<i class="dot-ice">.</i>{%- else -%}{{ l | escape }}{%- endif -%}{%- endcapture -%}
+      {%- if anim -%}<span class="ln"><span>{{ body }}</span></span>{%- else -%}<span class="ln">{{ body }}</span>{%- endif -%}
+    {%- endfor -%}
+  </span>
+{%- endfor -%}

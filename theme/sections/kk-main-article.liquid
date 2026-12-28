@@ -1,0 +1,8 @@
+<article class="wrap main-pg">
+  <div class="main-pg__h"><p class="label">{{ article.published_at | date: format: 'date' }}</p><h1 class="h2">{{ article.title | escape }}</h1></div>
+  {%- if article.image -%}<div style="margin-bottom:40px">{{ article.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '600, 1200, 1800', style: 'width:100%;height:auto;border-radius:8px' }}</div>{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+</article>
+{% schema %}
+{ "name": "Article", "class": "kk-sec-article", "settings": [] }
+{% endschema %}

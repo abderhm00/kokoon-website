@@ -1,0 +1,50 @@
+# KOKOON — custom Shopify theme “Monographie”
+
+Custom Shopify Online Store 2.0 theme for **KOKOON**, a Montreal gym-apparel brand. Its oversized T-shirts carry the buyer's own progress on the back (for example “−25 KG — Away from my old self”), so the site is built around a live product configurator.
+
+![Product page: 3D T-shirt, “Turn” button and the number placement option](docs/product-page.jpg)
+
+## Highlights
+
+- **Live 3D configurator.** A three.js viewer (bundled, no CDN) shows the T-shirt. Drag it, or press **Turn**. The back print is projected flat onto the 3D model and updates as you change the sign, the number (1 to 3 digits), the unit (kg or lbs), the colour and the placement (back or front).
+- **Print file made in the browser.** Each cart line gets a 25 cm, 300 dpi PNG of the customer's design (hidden line-item property) and a link that renders the file again. No paid app.
+- **Bilingual FR / EN without an app.** Every text has a French and an English setting in the theme editor; the visitor's choice is kept in the browser.
+- **Accessibility.** A button alternative to dragging (WCAG 2.2, criterion 2.5.7), visible focus, reduced-motion support, labels for screen readers.
+- **Performance.** A 2D preview shows at once; the 3D viewer loads only when the stage scrolls into view. No third-party scripts.
+- **Test mode.** The whole flow (customise, cart, checkout) works while no payment is taken.
+- **Theme Check: 0 offenses.**
+
+## Structure
+
+| Folder | What it holds |
+|---|---|
+| `theme/` | The Shopify theme: Liquid sections and snippets, JSON templates, locales, assets |
+| `src/app.js` | Interface: configurator controls, the 3D stage, the cart drawer, the language switch |
+| `src/tee3d.js` | The three.js viewer: model loading, flat print projection, drag and momentum |
+| `src/print.js` | The back print: layout rules and the 300 dpi PNG |
+
+## Build
+
+```bash
+npm install
+npm run build   # bundles src/ into theme/assets/
+```
+
+The branch `shopify` holds only the theme files (the content of `theme/`, at the root). It is connected to the store with the Shopify GitHub integration, so every push to that branch updates the theme in the Shopify admin. To refresh it after a change on `main`:
+
+```bash
+git subtree split --prefix=theme -b shopify && git push origin shopify
+```
+
+## Credits
+
+- 3D model: “[Oversized t-shirt](https://sketchfab.com/3d-models/oversized-t-shirt-3b6e78d6a1a74370a6e5af6f312d38f7)” by kylelhb, licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified for KOKOON.
+- Built by Abderrahmane, founder of KOKOON, with the help of AI tools (Claude).
+
+## Licence
+
+© 2026 KOKOON. All rights reserved. The code is public so that it can be read, as a portfolio. Copying, reusing or redistributing it requires written permission. The KOKOON name, the logo and the back print design are not licensed.
+
+---
+
+**En français :** thème Shopify sur mesure de la marque montréalaise KOKOON : configurateur 3D, fichier d'impression généré dans le navigateur, site bilingue sans application. Le code est visible pour mon portfolio ; tous droits réservés.

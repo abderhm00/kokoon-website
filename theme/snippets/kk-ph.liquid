@@ -1,0 +1,2 @@
+{%- comment -%} Emplacement de photo (en attendant les vraies photos). Paramètres : title, title_en, meta, class. {%- endcomment -%}
+<div class="ph {{ class }}"><i class="ph__mark"></i><i class="ph__mark"></i><i class="ph__mark"></i><i class="ph__mark"></i><div class="ph__txt"><b>{% render 'kk-t', fr: title, en: title_en %}</b>{% if meta != blank %}<span>{{ meta | escape }}</span>{% endif %}</div></div>

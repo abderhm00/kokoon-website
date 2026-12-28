@@ -1,0 +1,23 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ shop.name }} · {{ gift_card.balance | money }}</title>
+    {{ 'kokoon.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="wrap main-pg" style="text-align:center">
+      <div class="main-pg__h" style="justify-items:center">
+        <p class="label">{{ shop.name }}</p>
+        <h1 class="h2">{{ gift_card.balance | money }}</h1>
+        {%- if gift_card.enabled == false or gift_card.expired -%}<p class="lead">{{ 'giftcard.expired' | t }}</p>{%- endif -%}
+      </div>
+      <p class="h3" style="letter-spacing:.06em">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.pass_url -%}<p style="margin-top:24px"><a class="link" href="{{ gift_card.pass_url }}">Apple Wallet</a></p>{%- endif -%}
+      <p style="margin-top:32px"><a class="btn" href="{{ shop.url }}">{{ 'notfound.back' | t }}</a></p>
+    </main>
+  </body>
+</html>
