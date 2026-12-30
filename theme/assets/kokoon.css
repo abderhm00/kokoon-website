@@ -552,3 +552,8 @@ html[data-lang="en"] [data-l="fr"], html:not([data-lang="en"]) [data-l="en"] { d
 .kk-inline:hover, .kk-links a:hover { text-decoration-thickness: 2px; }
 .kk-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .kk-check input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+
+/* ---------- communauté : fil réel ---------- */
+.feed__empty { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--fg-2); font-size: 15px; }
+.feed__h.is-solo { padding: 0 11px; }
