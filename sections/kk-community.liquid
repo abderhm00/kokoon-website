@@ -1,6 +1,6 @@
 {%- comment -%}
   La communauté : les derniers résultats des clients qui ont accepté de les afficher (pseudo + chiffre, jamais le nom),
-  et le compte Instagram.
+  le compte Instagram, et un formulaire « Partage ton résultat » (formulaire de contact Shopify, consentement exprès, 18 ans et plus).
   Le fil de démonstration (pseudos inventés) n'apparaît qu'en mode test : une fois les ventes ouvertes, seuls les vrais
   résultats s'affichent. Chaque vrai résultat est un bloc « Résultat » de cette section (le plus récent en premier).
   Textes FR et EN.
@@ -49,6 +49,45 @@
         {%- if feed_empty -%}<p class="feed__empty">{% render 'kk-t', fr: section.settings.empty_text, en: section.settings.empty_text_en %}</p>{%- endif -%}
         <p class="kk-test feed__note">{%- if demo -%}{% render 'kk-t', fr: section.settings.note, en: section.settings.note_en %}{%- else -%}{% render 'kk-t', fr: section.settings.note_real, en: section.settings.note_real_en %}{%- endif -%}</p>
 
+        {%- if section.settings.show_form -%}
+          {%- form 'contact', id: 'partage', class: 'share' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="share__ok" role="status">{% render 'kk-t', fr: section.settings.form_ok, en: section.settings.form_ok_en %}</p>
+            {%- else -%}
+              <details class="share__d"{% if form.errors %} open{% endif %}>
+                <summary class="btn btn--line btn--wide">{% render 'kk-t', fr: section.settings.form_label, en: section.settings.form_label_en %}</summary>
+                <div class="share__body">
+                  {{ form.errors | default_errors }}
+                  <input type="hidden" name="contact[Sujet]" value="Communauté : partage de résultat">
+                  <label class="small share__f"><span data-l="fr">Pseudo affiché</span><span data-l="en">Username shown</span>
+                    <input class="kk-field" type="text" name="contact[Pseudo]" maxlength="24" required autocomplete="nickname" placeholder="ex. max_27" data-en-placeholder="e.g. max_27">
+                  </label>
+                  <div class="share__f">
+                    <span class="small"><span data-l="fr">Ton résultat</span><span data-l="en">Your result</span></span>
+                    <div class="share__num">
+                      <select class="kk-field" name="contact[Signe]" aria-label="Signe" data-en-aria-label="Sign"><option value="−">− (perdu · lost)</option><option value="+">+ (pris · gained)</option></select>
+                      <input class="kk-field" type="text" name="contact[Chiffre]" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required aria-label="Chiffre (1 à 3 chiffres)" data-en-aria-label="Number (1 to 3 digits)" placeholder="25">
+                      <select class="kk-field" name="contact[Unité]" aria-label="Unité" data-en-aria-label="Unit"><option value="kg">kg</option><option value="lbs">lbs</option></select>
+                    </div>
+                  </div>
+                  <label class="small share__f"><span data-l="fr">Instagram (facultatif)</span><span data-l="en">Instagram (optional)</span>
+                    <input class="kk-field" type="text" name="contact[Instagram]" maxlength="40" autocomplete="off" placeholder="@" >
+                  </label>
+                  <label class="small share__f"><span data-l="fr">Courriel</span><span data-l="en">Email</span>
+                    <input class="kk-field" type="email" name="contact[email]" required autocomplete="email">
+                  </label>
+                  <label class="small share__f"><span data-l="fr">Un mot sur ton parcours (facultatif)</span><span data-l="en">A word about your journey (optional)</span>
+                    <textarea class="kk-field" name="contact[body]" maxlength="600" rows="3"></textarea>
+                  </label>
+                  <label class="kk-check"><input type="checkbox" name="contact[Accord de publication]" value="Oui : pseudo et chiffre sur kokoon.ca et en story Instagram (v{{ settings.legal_version | escape }})" required><span>{% render 'kk-t', fr: section.settings.form_consent, en: section.settings.form_consent_en %}</span></label>
+                  <label class="kk-check"><input type="checkbox" name="contact[18 ans ou plus]" value="Oui" required><span><span data-l="fr">J'ai 18 ans ou plus.</span><span data-l="en">I am 18 or older.</span></span></label>
+                  <p class="kk-test">{% render 'kk-t', fr: section.settings.form_note, en: section.settings.form_note_en %}{%- if shop.privacy_policy %} <a class="kk-inline" href="{{ shop.privacy_policy.url }}"><span data-l="fr">Politique de confidentialité</span><span data-l="en">Privacy policy</span></a>{%- endif -%}</p>
+                  <button class="btn" type="submit"><span data-l="fr">Envoyer</span><span data-l="en">Send</span></button>
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -80,8 +119,18 @@
     { "type": "text", "id": "note_en", "label": "Note sous le fil de démonstration (EN)", "default": "Demo: usernames and numbers are made up until sales open. Later, only customers who agree to it when they order will appear here." },
     { "type": "textarea", "id": "note_real", "label": "Note sous le vrai fil (FR)", "default": "Seuls les clients qui l'ont accepté apparaissent ici, avec un pseudo. Ces résultats ne sont pas typiques et ne promettent rien. Pour retirer le tien : kokoonsportswear@gmail.com." },
     { "type": "textarea", "id": "note_real_en", "label": "Note sous le vrai fil (EN)", "default": "Only customers who agreed appear here, with a username. These results are not typical and promise nothing. To remove yours: kokoonsportswear@gmail.com." },
-    { "type": "textarea", "id": "empty_text", "label": "Fil vide (FR)", "default": "Les premiers résultats arrivent avec les premières commandes. Coche la case au moment de commander pour y apparaître." },
-    { "type": "textarea", "id": "empty_text_en", "label": "Fil vide (EN)", "default": "The first results arrive with the first orders. Tick the box when you order to appear here." }
+    { "type": "textarea", "id": "empty_text", "label": "Fil vide (FR)", "default": "Les premiers résultats arrivent avec les premières commandes. Coche la case au moment de commander, ou partage ton résultat ci-dessous." },
+    { "type": "textarea", "id": "empty_text_en", "label": "Fil vide (EN)", "default": "The first results arrive with the first orders. Tick the box when you order, or share your result below." },
+    { "type": "header", "content": "Formulaire « Partage ton résultat »" },
+    { "type": "checkbox", "id": "show_form", "label": "Afficher le formulaire", "default": true, "info": "Les réponses arrivent par courriel (formulaire de contact Shopify). Tu ajoutes ensuite le résultat au fil avec un bloc « Résultat »." },
+    { "type": "text", "id": "form_label", "label": "Bouton (FR)", "default": "Partager mon résultat" },
+    { "type": "text", "id": "form_label_en", "label": "Bouton (EN)", "default": "Share my result" },
+    { "type": "textarea", "id": "form_consent", "label": "Case de consentement (FR)", "default": "J'accepte que KOKOON publie mon pseudo et mon chiffre sur kokoon.ca et en story Instagram. Je peux retirer mon accord en tout temps." },
+    { "type": "textarea", "id": "form_consent_en", "label": "Case de consentement (EN)", "default": "I agree that KOKOON may publish my username and my number on kokoon.ca and in an Instagram story. I can withdraw my consent at any time." },
+    { "type": "textarea", "id": "form_note", "label": "Note sous le formulaire (FR)", "default": "Ton courriel sert seulement à vérifier ta demande et à te répondre. Il n'est jamais publié." },
+    { "type": "textarea", "id": "form_note_en", "label": "Note sous le formulaire (EN)", "default": "Your email is only used to check your request and reply to you. It is never published." },
+    { "type": "textarea", "id": "form_ok", "label": "Message après l'envoi (FR)", "default": "Merci ! On a bien reçu ton résultat. On l'ajoute au fil après vérification, avec ton pseudo." },
+    { "type": "textarea", "id": "form_ok_en", "label": "Message après l'envoi (EN)", "default": "Thanks! We received your result. We will add it to the feed after checking it, with your username." }
   ],
   "blocks": [
     { "type": "entry", "name": "Résultat", "settings": [
