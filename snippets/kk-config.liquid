@@ -9,9 +9,16 @@
   window.KK = {
     root: {{ routes.root_url | json }},
     shopUrl: {{ request.origin | json }},
-    cart: { add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, url: {{ routes.cart_url | json }}, checkout: "/checkout" },
+    cart: { add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, update: {{ routes.cart_update_url | json }}, url: {{ routes.cart_url | json }}, checkout: "/checkout" },
     money: {{ shop.money_format | strip_html | json }},
     testMode: {{ settings.test_mode | json }},
+    legalVersion: {{ settings.legal_version | default: '' | json }},
+    legal: {
+      terms: {{ shop.terms_of_service.url | json }},
+      refund: {{ shop.refund_policy.url | json }},
+      shipping: {{ shop.shipping_policy.url | json }},
+      privacy: {{ shop.privacy_policy.url | json }}
+    },
     productUrl: {{ product_url | json }},
     assets: {
       viewer: {{ 'kokoon-3d.js' | asset_url | json }},
