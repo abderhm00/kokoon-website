@@ -1,4 +1,4 @@
-{%- comment -%} Pied de page : liens, pages légales, Instagram, langue, « kokoon. » géant, crédits. Aucune adresse postale. {%- endcomment -%}
+{%- comment -%} Pied de page : liens, pages légales (toutes les politiques Shopify remplies), réglage des témoins, Instagram, langue, « kokoon. » géant, crédits. Aucune adresse postale. {%- endcomment -%}
 {%- liquid
   assign product_url = '/products/' | append: settings.product_handle
   if settings.main_product != blank
@@ -19,17 +19,42 @@
         <h3 class="label"><span data-l="fr">Aide</span><span data-l="en">Help</span></h3>
         <ul>
           <li><a href="{{ routes.root_url }}#questions">Questions</a></li>
-          {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a></li>{%- endif -%}
-          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>{%- endif -%}
+          {%- if shop.shipping_policy -%}<li><a href="{{ shop.shipping_policy.url }}"><span data-l="fr">Expédition</span><span data-l="en">Shipping</span></a></li>{%- endif -%}
+          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}"><span data-l="fr">Retours</span><span data-l="en">Returns</span></a></li>{%- endif -%}
           {%- if shop.email != blank -%}<li><a href="mailto:{{ shop.email }}"><span data-l="fr">Nous écrire</span><span data-l="en">Write to us</span></a></li>{%- endif -%}
         </ul>
       </div>
       <div>
         <h3 class="label"><span data-l="fr">Légal</span><span data-l="en">Legal</span></h3>
         <ul>
-          {%- if shop.privacy_policy -%}<li><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a></li>{%- endif -%}
-          {%- if shop.terms_of_service -%}<li><a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title | escape }}</a></li>{%- endif -%}
-          {%- if shop.refund_policy -%}<li><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></li>{%- endif -%}
+          {%- comment -%} Chaque politique remplie dans Shopify (Paramètres > Politiques), avec un nom court en FR et en EN. {%- endcomment -%}
+          {%- for policy in shop.policies -%}
+            {%- liquid
+              assign p_fr = policy.title
+              assign p_en = policy.title
+              if policy.url contains 'terms-of-service'
+                assign p_fr = 'Conditions de vente'
+                assign p_en = 'Terms of sale'
+              elsif policy.url contains 'refund-policy'
+                assign p_fr = 'Retours et remboursements'
+                assign p_en = 'Returns and refunds'
+              elsif policy.url contains 'shipping-policy'
+                assign p_fr = 'Expédition'
+                assign p_en = 'Shipping'
+              elsif policy.url contains 'privacy-policy'
+                assign p_fr = 'Confidentialité'
+                assign p_en = 'Privacy'
+              elsif policy.url contains 'contact-information'
+                assign p_fr = 'Coordonnées'
+                assign p_en = 'Contact information'
+              elsif policy.url contains 'legal-notice'
+                assign p_fr = 'Mentions légales'
+                assign p_en = 'Legal notice'
+              endif
+            -%}
+            <li><a href="{{ policy.url }}">{% render 'kk-t', fr: p_fr, en: p_en %}</a></li>
+          {%- endfor -%}
+          <li><button type="button" data-kk-cookies hidden><span data-l="fr">Témoins (cookies)</span><span data-l="en">Cookies</span></button></li>
           {%- for block in section.blocks -%}
             {%- if block.settings.link != blank -%}<li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{% render 'kk-t', fr: block.settings.label, en: block.settings.label_en %}</a></li>{%- endif -%}
           {%- endfor -%}

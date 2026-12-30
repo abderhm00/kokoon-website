@@ -26,7 +26,10 @@ const I18N = {
     unavailable: "Cette combinaison n'est pas disponible.", add_error: "Impossible d'ajouter au panier. Réessaie dans un instant.",
     anon: 'Anonyme', feed_minus: 'a perdu', feed_plus: 'a pris', like: "J'aime",
     at_back: 'Dos', at_color: 'T-shirt', at_size: 'Format', at_file: 'Fichier',
-    c_blanc: 'Blanc', c_gris: 'Gris chiné', c_noir: 'Noir', p_dos: 'Dos', p_devant: 'Devant', at_place: 'Emplacement'
+    c_blanc: 'Blanc', c_gris: 'Gris chiné', c_noir: 'Noir', p_dos: 'Dos', p_devant: 'Devant', at_place: 'Emplacement',
+    recap: 'Ton t-shirt : {d}', r_dos: 'au dos', r_devant: 'devant', size_s: 'taille {s}', size_none: 'taille à choisir',
+    terms_a: "J'ai lu et j'accepte les {terms} et la {refund}.", terms_t: 'conditions de vente', terms_r: 'politique de retour',
+    terms_needed: 'Coche la case pour passer à la caisse.', cookies: 'Témoins (cookies)'
   },
   en: {
     bag_empty: 'Your bag is empty.', see_tee: 'See the tee', qty: 'Quantity', less: 'Remove one', more: 'Add one', remove: 'Remove',
@@ -36,7 +39,10 @@ const I18N = {
     unavailable: 'This combination is not available.', add_error: 'Could not add to bag. Please try again in a moment.',
     anon: 'Anonymous', feed_minus: 'lost', feed_plus: 'gained', like: 'Like',
     at_back: 'Back', at_color: 'Tee', at_size: 'Size', at_file: 'File',
-    c_blanc: 'White', c_gris: 'Heather grey', c_noir: 'Black', p_dos: 'Back', p_devant: 'Front', at_place: 'Placement'
+    c_blanc: 'White', c_gris: 'Heather grey', c_noir: 'Black', p_dos: 'Back', p_devant: 'Front', at_place: 'Placement',
+    recap: 'Your tee: {d}', r_dos: 'on the back', r_devant: 'on the front', size_s: 'size {s}', size_none: 'size not chosen',
+    terms_a: 'I have read and accept the {terms} and the {refund}.', terms_t: 'terms of sale', terms_r: 'returns policy',
+    terms_needed: 'Tick the box to go to checkout.', cookies: 'Cookies'
   }
 };
 let lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'fr';
@@ -108,6 +114,8 @@ function setDesign(patch, from) {
 }
 const printInput = () => ({ sign: design.sign, num: design.num || '0', unit: design.unit });
 const label = (d) => KP.label({ sign: d.sign, num: d.num || '0', unit: d.unit });
+/* preuve d'un accord (case cochée) : « Oui · v2026-12-30 · 2026-12-30 14:05 UTC », gardée avec la commande */
+const stamp = () => `Oui · v${KK.legalVersion || '?'} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const queryOf = (d) => `c=${d.colorway}&s=${d.sign === '+' ? 'plus' : 'moins'}&n=${encodeURIComponent(d.num || '0')}&u=${d.unit.toLowerCase()}&p=${d.place === 'devant' ? 'devant' : 'dos'}`;
 const sideOf = (d) => (d && d.place === 'devant' ? 'front' : 'back');
 
@@ -316,7 +324,27 @@ function renderBag() {
   foot.innerHTML = `<div class="bag__sum"><span>${esc(t('subtotal'))}</span><span class="num">${esc(money(c.total_price))}</span></div>
     <p class="small">${esc(fr(t('taxes_note')))}</p>
     ${KK.testMode ? `<p class="kk-test">${esc(fr(t('test_cart')))}</p>` : ''}
-    <a class="btn btn--wide" href="${esc(KK.cart.checkout)}">${esc(t('checkout'))}</a>`;
+    <label class="kk-check kk-terms"><input type="checkbox" data-kk-terms${termsOk ? ' checked' : ''}><span>${termsLabel()}</span></label>
+    <p class="kk-msg" data-kk-terms-msg role="alert" hidden>${esc(fr(t('terms_needed')))}</p>
+    <a class="btn btn--wide" href="${esc(KK.cart.checkout)}" data-kk-checkout>${esc(t('checkout'))}</a>`;
+}
+/* « J'ai lu et j'accepte les conditions de vente et la politique de retour. » : liens vers les pages Shopify si elles existent */
+let termsOk = false;
+function termsLabel() {
+  const L = KK.legal || {};
+  const link = (url, txt) => (url ? `<a class="kk-inline" href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt));
+  const parts = fr(t('terms_a')).split(/(\{terms\}|\{refund\})/);
+  return parts.map((p) => (p === '{terms}' ? link(L.terms, t('terms_t')) : p === '{refund}' ? link(L.refund, t('terms_r')) : esc(p))).join('');
+}
+async function goCheckout(btn) {
+  const box = $('[data-kk-terms]'), msg = $('[data-kk-terms-msg]');
+  if (!box || !box.checked) { if (msg) msg.hidden = false; if (box) box.focus(); return; }
+  btn.setAttribute('aria-busy', 'true');
+  try {
+    // la preuve de l'accord suit la commande (attribut de panier, visible dans la commande Shopify)
+    await fetch(KK.cart.update + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ attributes: { 'Conditions acceptées': stamp() } }) });
+  } catch (e) { /* hors ligne : la caisse affiche aussi les politiques */ }
+  location.href = btn.getAttribute('href');
 }
 
 /* ---------- surcouches : menu, panier, guide des tailles ---------- */
@@ -340,7 +368,12 @@ function closeBag(keep) { const b = $('#bag'); if (!b || !b.classList.contains('
 function openSizes() { const m = $('#sizes'); if (!m) return; returnFocus = document.activeElement; m.hidden = false; $('.scrim').hidden = false; requestAnimationFrame(() => { m.classList.add('is-open'); $('.scrim').classList.add('is-on'); }); setInert(true); lock(true); setTimeout(() => { const c = $('[data-act="sizes-close"]', m); if (c) c.focus({ preventScroll: true }); }, 60); }
 function closeSizes() { const m = $('#sizes'); if (!m || !m.classList.contains('is-open')) return; m.classList.remove('is-open'); if (!$('#bag') || !$('#bag').classList.contains('is-open')) { $('.scrim').classList.remove('is-on'); setInert(false); lock(false); setTimeout(() => { if (!overlayOpen()) $('.scrim').hidden = true; }, 460); } setTimeout(() => { if (!m.classList.contains('is-open')) m.hidden = true; }, 420); if (returnFocus) returnFocus.focus({ preventScroll: true }); }
 
+document.addEventListener('change', (e) => {
+  if (e.target.matches('[data-kk-terms]')) { termsOk = e.target.checked; const m = $('[data-kk-terms-msg]'); if (m && termsOk) m.hidden = true; }
+});
 document.addEventListener('click', async (e) => {
+  const co = e.target.closest('[data-kk-checkout]');
+  if (co) { e.preventDefault(); goCheckout(co); return; }
   const lb = e.target.closest('button[data-lang]');
   if (lb) { e.preventDefault(); if (lb.dataset.lang !== lang) setLang(lb.dataset.lang); return; }
   const a = e.target.closest('[data-act]');
@@ -399,6 +432,7 @@ function initProduct(sec) {
   let size = null;
   const btn = $('[data-kk-add]', sec), msg = $('[data-kk-msg]', sec), sizesGrp = $('[data-sizes]', sec);
   const consent = $('[data-kk-consent]', sec), pseudo = $('[data-kk-pseudo]', sec);
+  const agree = $('[data-kk-agree]', sec), agreeMsg = $('[data-kk-agree-msg]', sec), recap = $('[data-kk-recap]', sec);
   const variantFor = () => P.variants.find((v) => {
     const okC = iColor < 0 || norm(v.options[iColor]).startsWith(colorValue[design.colorway]);
     const okS = iSize < 0 || (size && norm(v.options[iSize]) === norm(size));
@@ -414,6 +448,10 @@ function initProduct(sec) {
       const vv = P.variants.find((x) => (iColor < 0 || norm(x.options[iColor]).startsWith(colorValue[design.colorway])) && norm(x.options[iSize]) === norm(b.dataset.size));
       b.disabled = !vv || !vv.available;
     });
+    if (recap) {
+      const bits = [label(design), t(design.place === 'devant' ? 'r_devant' : 'r_dos'), t('c_' + design.colorway), size ? t('size_s', { s: size }) : t('size_none')];
+      recap.textContent = fr(t('recap', { d: bits.join(' · ') }));
+    }
   };
   listeners.add(refresh);
   $$('[data-size]', sec).forEach((b) => b.addEventListener('click', () => {
@@ -422,6 +460,7 @@ function initProduct(sec) {
     if (sizesGrp) sizesGrp.classList.remove('is-missing');
     refresh();
   }));
+  if (agree && agreeMsg) agree.addEventListener('change', () => { if (agree.checked) agreeMsg.hidden = true; });
   if (consent && pseudo) {
     const syncC = () => { pseudo.disabled = !consent.checked; pseudo.closest('.kk-consent__pseudo').classList.toggle('is-off', !consent.checked); };
     consent.addEventListener('change', syncC); syncC();
@@ -440,6 +479,12 @@ function initProduct(sec) {
       setTimeout(refresh, 2200);
       return;
     }
+    if (agree && !agree.checked) {
+      if (agreeMsg) agreeMsg.hidden = false;
+      agree.closest('.kk-agree').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      agree.focus({ preventScroll: true });
+      return;
+    }
     const v = variantFor();
     if (!v) { msg.textContent = fr(t('unavailable')); msg.hidden = false; return; }
     if (!design.num || design.num === '0') { const inp = $('[data-num]', sec); if (inp) inp.focus(); }
@@ -451,6 +496,7 @@ function initProduct(sec) {
       _kk: ['v2', d.colorway, d.sign, d.num, d.unit, d.place].join('|'),
       _Atelier: (KK.shopUrl || location.origin) + (KK.productUrl || '/products/t-shirt-away-from-my-old-self') + '?view=atelier&' + queryOf(d)
     };
+    if (agree) props._Accord = stamp();
     if (consent && consent.checked) {
       const name = (pseudo.value || '').trim().slice(0, 24) || 'Anonyme';
       const now = new Date();
@@ -763,6 +809,22 @@ function initAtelier(sec) {
   });
 }
 
+/* ---------- témoins : le bandeau de Shopify (Paramètres > Confidentialité des clients) ---------- */
+function initCookies() {
+  const btns = $$('[data-kk-cookies]');
+  if (!btns.length) return;
+  let tries = 0;
+  const check = () => {
+    const pb = window.privacyBanner;
+    if (pb && typeof pb.showPreferences === 'function') {
+      btns.forEach((b) => { b.hidden = false; b.addEventListener('click', () => pb.showPreferences()); });
+      return;
+    }
+    if (++tries < 20) setTimeout(check, 500);
+  };
+  check();
+}
+
 /* ---------- démarrage ---------- */
 function start() {
   applyLangAttrs(document);
@@ -774,6 +836,7 @@ function start() {
   $$('.meta').forEach(initMeta);
   $$('.idx').forEach(initPeek);
   $$('[data-kk-atelier]').forEach(initAtelier);
+  initCookies();
   setupReveals();
   Cart.get().then(() => {
     const q = new URLSearchParams(location.search);

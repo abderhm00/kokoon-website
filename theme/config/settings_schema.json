@@ -43,6 +43,18 @@
     ]
   },
   {
+    "name": "Légal",
+    "settings": [
+      {
+        "type": "text",
+        "id": "legal_version",
+        "label": "Version des conditions",
+        "default": "2026-12-30",
+        "info": "Date de la version en vigueur des conditions de vente (dossier legal/ du dépôt). Elle est enregistrée avec chaque commande, avec l'heure où le client a coché les cases."
+      }
+    ]
+  },
+  {
     "name": "Typographie",
     "settings": [
       {
