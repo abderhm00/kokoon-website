@@ -30,6 +30,7 @@
           <p class="label crumbs"><a href="{{ routes.root_url }}"><span data-l="fr">Accueil</span><span data-l="en">Home</span></a><span aria-hidden="true">/</span><span>{% render 'kk-t', fr: section.settings.crumb, en: section.settings.crumb_en %}</span></p>
           <h1 class="h3">{% render 'kk-t', fr: product.title, en: section.settings.title_en %}</h1>
           <p class="pdp__price" data-kk-price>{{ current.price | money_without_trailing_zeros }}</p>
+          {%- if section.settings.price_note != blank -%}<p class="small pdp__note">{% render 'kk-t', fr: section.settings.price_note, en: section.settings.price_note_en %}</p>{%- endif -%}
           {%- if section.settings.lead != blank -%}<p class="body">{% render 'kk-t', fr: section.settings.lead, en: section.settings.lead_en %}</p>{%- endif -%}
         </div>
 
@@ -59,6 +60,7 @@
               </div>
             </div>
           </div>
+          {%- if section.settings.claim_note != blank -%}<p class="kk-test">{% render 'kk-t', fr: section.settings.claim_note, en: section.settings.claim_note_en %}</p>{%- endif -%}
         </div>
 
         <div class="grp" role="group" aria-labelledby="g-place-{{ section.id }}">
@@ -89,11 +91,26 @@
           </div>
         {%- endif -%}
 
+        <div class="kk-agree">
+          <p class="kk-recap" data-kk-recap aria-live="polite"></p>
+          <label class="kk-check">
+            <input type="checkbox" data-kk-agree aria-describedby="kk-agree-msg-{{ section.id }}">
+            <span>{% render 'kk-t', fr: section.settings.agree_label, en: section.settings.agree_label_en %}{%- if shop.refund_policy %} <a class="kk-inline" href="{{ shop.refund_policy.url }}" target="_blank" rel="noopener"><span data-l="fr">Politique de retour</span><span data-l="en">Returns policy</span></a>{%- endif -%}</span>
+          </label>
+          <p class="kk-msg" id="kk-agree-msg-{{ section.id }}" data-kk-agree-msg role="alert" hidden>{% render 'kk-t', fr: section.settings.agree_error, en: section.settings.agree_error_en %}</p>
+        </div>
         <div class="add-wrap">
           <button class="btn btn--wide" type="button" data-kk-add><span data-l="fr">Ajouter au panier</span><span data-l="en">Add to bag</span> · {{ current.price | money_without_trailing_zeros }}</button>
           <p class="kk-msg" data-kk-msg role="alert" hidden></p>
           {%- if settings.test_mode -%}<p class="kk-test">{% render 'kk-t', fr: section.settings.test_note, en: section.settings.test_note_en %}</p>{%- endif -%}
-          <p class="kk-test">{% render 'kk-t', fr: section.settings.policy_note, en: section.settings.policy_note_en %}</p>
+          {%- if section.settings.ship_note != blank -%}<p class="kk-test">{% render 'kk-t', fr: section.settings.ship_note, en: section.settings.ship_note_en %}</p>{%- endif -%}
+          {%- if shop.refund_policy or shop.shipping_policy or shop.terms_of_service -%}
+            <p class="kk-test kk-links">
+              {%- if shop.refund_policy -%}<a href="{{ shop.refund_policy.url }}"><span data-l="fr">Retours</span><span data-l="en">Returns</span></a>{%- endif -%}
+              {%- if shop.shipping_policy -%}<a href="{{ shop.shipping_policy.url }}"><span data-l="fr">Expédition</span><span data-l="en">Shipping</span></a>{%- endif -%}
+              {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}"><span data-l="fr">Conditions de vente</span><span data-l="en">Terms of sale</span></a>{%- endif -%}
+            </p>
+          {%- endif -%}
         </div>
 
         <div class="acc">
@@ -140,11 +157,19 @@
     { "type": "text", "id": "pseudo_placeholder_en", "label": "Exemple de pseudo (EN)", "default": "e.g. max_27, or leave empty for “Anonymous”" },
     { "type": "textarea", "id": "consent_help", "label": "Explication (FR)", "default": "On affiche seulement ton pseudo et ton chiffre, jamais ton nom. Tu peux retirer ton accord à tout moment en nous écrivant." },
     { "type": "textarea", "id": "consent_help_en", "label": "Explication (EN)", "default": "We only show your username and your number, never your name. You can withdraw your consent at any time by writing to us." },
-    { "type": "header", "content": "Mentions" },
+    { "type": "header", "content": "Mentions légales" },
+    { "type": "text", "id": "price_note", "label": "Sous le prix (FR)", "default": "Prix en dollars canadiens. Taxes et livraison calculées à la caisse, avant le paiement." },
+    { "type": "text", "id": "price_note_en", "label": "Sous le prix (EN)", "default": "Prices in Canadian dollars. Taxes and shipping calculated at checkout, before you pay." },
+    { "type": "textarea", "id": "claim_note", "label": "Sous le chiffre (FR)", "default": "Ton chiffre est un design que tu choisis. KOKOON vend des vêtements : aucune promesse de résultat, aucun conseil de santé." },
+    { "type": "textarea", "id": "claim_note_en", "label": "Sous le chiffre (EN)", "default": "Your number is a design you choose. KOKOON sells clothing: no promise of results, no health advice." },
+    { "type": "textarea", "id": "agree_label", "label": "Case obligatoire avant l'ajout au panier (FR)", "default": "J'ai vérifié mon chiffre, la couleur, la taille et l'emplacement. Ce t-shirt est imprimé pour moi : il n'est ni repris ni échangé pour un changement d'avis ou une erreur de ma part. Un défaut ou une erreur de KOKOON reste toujours couvert." },
+    { "type": "textarea", "id": "agree_label_en", "label": "Case obligatoire avant l'ajout au panier (EN)", "default": "I checked my number, colour, size and placement. This tee is printed for me: it cannot be returned or exchanged for a change of mind or a mistake on my part. A defect or a KOKOON error is always covered." },
+    { "type": "text", "id": "agree_error", "label": "Message si la case n'est pas cochée (FR)", "default": "Coche la case pour confirmer ton t-shirt." },
+    { "type": "text", "id": "agree_error_en", "label": "Message si la case n'est pas cochée (EN)", "default": "Tick the box to confirm your tee." },
+    { "type": "textarea", "id": "ship_note", "label": "Délai d'expédition, sous le bouton (FR)", "default": "Imprimé à Montréal après ta commande. Le délai d'expédition sera affiché ici à l'ouverture des ventes.", "info": "À l'ouverture des ventes, écrire le vrai délai (ex. « Expédié sous 5 jours ouvrables »). La loi exige d'indiquer le délai avant l'achat." },
+    { "type": "textarea", "id": "ship_note_en", "label": "Délai d'expédition, sous le bouton (EN)", "default": "Printed in Montreal after you order. The shipping time will be shown here when sales open." },
     { "type": "textarea", "id": "test_note", "label": "Mention du mode test (FR)", "default": "Mode test : aucun paiement ne sera prélevé et aucune commande ne sera expédiée. Ouverture mi-janvier 2027." },
-    { "type": "textarea", "id": "test_note_en", "label": "Mention du mode test (EN)", "default": "Test mode: no payment will be taken and no order will ship. Opening mid-January 2027." },
-    { "type": "textarea", "id": "policy_note", "label": "Mention retours (FR)", "default": "Imprimé à ton chiffre : pas de retour pour un changement d'avis. Un t-shirt défectueux ou mal imprimé est remplacé ou remboursé." },
-    { "type": "textarea", "id": "policy_note_en", "label": "Mention retours (EN)", "default": "Printed with your number: no returns for a change of mind. A defective or misprinted tee is replaced or refunded." }
+    { "type": "textarea", "id": "test_note_en", "label": "Mention du mode test (EN)", "default": "Test mode: no payment will be taken and no order will ship. Opening mid-January 2027." }
   ],
   "blocks": [
     { "type": "acc", "name": "Onglet", "settings": [
