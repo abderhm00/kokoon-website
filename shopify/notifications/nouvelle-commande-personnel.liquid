@@ -1,0 +1,113 @@
+{%- comment -%}
+  KOKOON : courriel « Nouvelle commande » envoyé au personnel (à toi), avec le fichier d'impression de chaque t-shirt.
+  Où le coller : Shopify > Paramètres > Notifications > Notifications au personnel > Nouvelle commande >
+  Modifier le code : remplace tout le contenu par ce fichier, puis Enregistrer.
+  Objet conseillé : [KOKOON] Commande {{ name }} : fichier(s) d'impression
+  Le PNG (25 cm, 300 ppp, fond transparent) est créé par le site au moment de l'ajout au panier et joint à la ligne
+  de commande (propriété _Fichier). Shopify n'envoie pas de pièces jointes : le courriel donne un lien de téléchargement.
+{%- endcomment -%}
+{%- assign kk_test = false -%}
+{%- for t in transactions -%}{%- assign g = t.gateway | downcase -%}{%- if g contains 'test' -%}{%- assign kk_test = true -%}{%- endif -%}{%- endfor -%}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande {{ name }}</title>
+</head>
+<body style="margin:0;padding:0;background:#F2F5F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0E2233;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F5F7;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;">
+<tr><td style="padding:28px 28px 8px;">
+  <p style="margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5b6b78;">KOKOON · nouvelle commande</p>
+  <h1 style="margin:0;font-size:26px;font-weight:600;">Commande {{ name }}</h1>
+  <p style="margin:6px 0 0;font-size:14px;color:#5b6b78;">{{ created_at | date: "%Y-%m-%d %H:%M" }} · {{ line_items.size }} ligne(s) · paiement : {{ financial_status | default: '—' }}</p>
+  {%- if kk_test -%}
+    <p style="margin:14px 0 0;padding:10px 12px;border-radius:6px;background:#FFF4D6;font-size:14px;"><strong>Commande test</strong> : aucun paiement, rien à expédier. Annule-la ou archive-la après ton test.</p>
+  {%- endif -%}
+</td></tr>
+
+<tr><td style="padding:16px 28px 4px;">
+  <h2 style="margin:0 0 4px;font-size:16px;">À imprimer</h2>
+  <p style="margin:0;font-size:13px;color:#5b6b78;">Chaque fichier est un PNG transparent de 25 cm de large, à 300 ppp, prêt pour la feuille DTF.</p>
+</td></tr>
+
+{%- for line in line_items -%}
+  {%- assign fichier = '' -%}{%- assign atelier = '' -%}{%- assign accord = '' -%}{%- assign communaute = '' -%}
+  {%- assign impression = '' -%}{%- assign emplacement = '' -%}
+  {%- for p in line.properties -%}
+    {%- case p.first -%}
+      {%- when '_Fichier' -%}{%- assign fichier = p.last -%}
+      {%- when '_Atelier' -%}{%- assign atelier = p.last -%}
+      {%- when '_Accord' -%}{%- assign accord = p.last -%}
+      {%- when '_Communaute' -%}{%- assign communaute = p.last -%}
+      {%- when 'Impression' -%}{%- assign impression = p.last -%}
+      {%- when 'Emplacement' -%}{%- assign emplacement = p.last -%}
+    {%- endcase -%}
+  {%- endfor -%}
+  {%- assign debut = fichier | slice: 0, 2 -%}
+  {%- if debut == '//' -%}{%- assign fichier = 'https:' | append: fichier -%}{%- endif -%}
+<tr><td style="padding:14px 28px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dfe5ea;border-radius:8px;">
+  <tr><td style="padding:16px 18px;">
+    <p style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;">{{ impression | default: '—' }}{% if emplacement != blank %} <span style="font-weight:500;color:#5b6b78;">· {{ emplacement }}</span>{% endif %}</p>
+    <p style="margin:6px 0 0;font-size:15px;">{{ line.title }}{% if line.variant.title != blank %} · {{ line.variant.title }}{% endif %} · <strong>× {{ line.quantity }}</strong></p>
+    {%- if fichier != blank -%}
+      <p style="margin:14px 0 0;"><a href="{{ fichier }}" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#0E2233;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;">Télécharger le PNG d'impression</a></p>
+    {%- else -%}
+      <p style="margin:14px 0 0;font-size:14px;color:#B4232A;">Le PNG n'est pas joint à cette ligne : refais-le avec l'atelier ci-dessous.</p>
+    {%- endif -%}
+    {%- if atelier != blank -%}
+      <p style="margin:10px 0 0;font-size:13px;"><a href="{{ atelier }}" style="color:#0E2233;">Refaire le fichier dans l'atelier</a> (même générateur que le site)</p>
+    {%- endif -%}
+    <p style="margin:12px 0 0;font-size:12px;color:#5b6b78;">
+      Confirmation de l'article personnalisé : {{ accord | default: 'non enregistrée' }}<br>
+      Fil de la communauté : {% if communaute != blank %}{{ communaute }}{% else %}non (ne pas afficher){% endif %}
+    </p>
+  </td></tr>
+  </table>
+</td></tr>
+{%- endfor -%}
+
+<tr><td style="padding:10px 28px 4px;">
+  <h2 style="margin:0 0 6px;font-size:16px;">Livraison</h2>
+  {%- if shipping_address -%}
+    <p style="margin:0;font-size:14px;line-height:1.5;">
+      {{ shipping_address.name }}<br>
+      {{ shipping_address.address1 }}{% if shipping_address.address2 != blank %}, {{ shipping_address.address2 }}{% endif %}<br>
+      {{ shipping_address.city }} {{ shipping_address.province_code }} {{ shipping_address.zip }}<br>
+      {{ shipping_address.country }}{% if shipping_address.phone != blank %} · {{ shipping_address.phone }}{% endif %}
+    </p>
+  {%- endif -%}
+  <p style="margin:8px 0 0;font-size:14px;">Mode : {{ shipping_method.title | default: '—' }} · Courriel du client : {{ email }}</p>
+</td></tr>
+
+<tr><td style="padding:14px 28px 4px;">
+  <h2 style="margin:0 0 6px;font-size:16px;">Montants</h2>
+  <p style="margin:0;font-size:14px;line-height:1.6;">
+    Sous-total : {{ subtotal_price | money }}<br>
+    Livraison : {{ shipping_price | money }}<br>
+    {%- if tax_price > 0 -%}Taxes : {{ tax_price | money }}<br>{%- endif -%}
+    <strong>Total : {{ total_price | money }}</strong>
+  </p>
+</td></tr>
+
+{%- if attributes.size > 0 or note != blank -%}
+<tr><td style="padding:14px 28px 4px;">
+  <h2 style="margin:0 0 6px;font-size:16px;">Preuves et notes</h2>
+  <p style="margin:0;font-size:13px;line-height:1.6;color:#334656;">
+    {%- for a in attributes -%}{{ a.first }} : {{ a.last }}<br>{%- endfor -%}
+    {%- if note != blank -%}Note du client : {{ note }}{%- endif -%}
+  </p>
+</td></tr>
+{%- endif -%}
+
+<tr><td style="padding:20px 28px 28px;">
+  <a href="{{ shop.url }}/admin/orders/{{ id }}" style="display:inline-block;padding:12px 18px;border-radius:999px;border:1px solid #0E2233;color:#0E2233;text-decoration:none;font-weight:600;font-size:14px;">Ouvrir la commande dans Shopify</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
