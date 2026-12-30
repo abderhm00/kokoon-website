@@ -1,13 +1,19 @@
 # Déploiement automatique du thème.
 # Shopify lit seulement la branche « shopify », où les dossiers du thème sont à la racine.
-# À chaque changement du dossier theme/ dans main, cette action reconstruit la branche shopify
-# à partir de theme/ (git subtree split), puis Shopify met à jour le thème « kokoon-website/shopify ».
+# À chaque changement du dossier theme/ dans main, cette action reconstruit le thème à partir
+# de theme/ (git subtree split) et le pousse sur la branche shopify, puis Shopify met à jour
+# le thème « kokoon-website/shopify ».
+#
+# GitHub est la seule source du site : si la branche shopify a reçu des commits qui ne viennent
+# pas de main (éditeur de thème de Shopify, ou Shopify qui renvoie ses propres fichiers), la
+# version de main gagne. Ces commits restent dans l'historique de la branche shopify, et le
+# résumé de l'action les liste avec leurs fichiers. Jamais de --force.
 name: Déployer le thème sur Shopify
 
 on:
   push:
     branches: [main]
-    paths: ['theme/**']
+    paths: ['theme/**', '.github/workflows/deploy-shopify.yml', '.github/scripts/deploy-shopify.sh']
   workflow_dispatch:
 
 permissions:
@@ -28,13 +34,4 @@ jobs:
           fetch-depth: 0
 
       - name: Extraire theme/ et pousser sur shopify
-        run: |
-          git subtree split --prefix=theme -b shopify-deploy
-          # Pas de --force : si quelqu'un a modifié le thème dans Shopify (éditeur de thème),
-          # la branche shopify contient des commits qui ne sont pas dans main. Dans ce cas on
-          # s'arrête sans rien écraser, et on rapatrie d'abord ces changements dans main.
-          if ! git push origin shopify-deploy:shopify; then
-            echo "::error::La branche shopify a été modifiée depuis Shopify (éditeur de thème). Rien n'a été écrasé : ramène ces changements dans main, puis relance cette action."
-            exit 1
-          fi
-          echo "Thème déployé : $(git rev-parse --short shopify-deploy)" >> "$GITHUB_STEP_SUMMARY"
+        run: bash .github/scripts/deploy-shopify.sh
