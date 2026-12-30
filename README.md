@@ -46,7 +46,7 @@ pull request → checks (build + Theme Check) → merge into main → GitHub Act
 
 - `main` holds the source: `theme/`, `src/`, `build/`, `legal/`.
 - The branch `shopify` holds only the theme files (the content of `theme/`, at the root), because the Shopify GitHub integration reads the default theme folder structure. It is connected to the store, so every update of that branch updates the theme in the Shopify admin.
-- [`deploy-shopify.yml`](.github/workflows/deploy-shopify.yml) rebuilds `shopify` from `theme/` with `git subtree split` on every push to `main` that touches `theme/`. It never force-pushes: if the theme was edited in the Shopify admin, the job stops instead of overwriting those edits.
+- [`deploy-shopify.yml`](.github/workflows/deploy-shopify.yml) rebuilds `shopify` from `theme/` with `git subtree split` on every push to `main` that touches `theme/` (script: [`deploy-shopify.sh`](.github/scripts/deploy-shopify.sh)). GitHub is the only source of the site: if the `shopify` branch received commits that don't come from `main` (the Shopify theme editor, or Shopify sending back its own files), the job adds a commit on top of them with exactly the files of `main`. It never force-pushes, so those commits stay in the history, and the job summary lists them with their files.
 - [`check.yml`](.github/workflows/check.yml) runs the build and Theme Check on every pull request.
 
 ## Credits
