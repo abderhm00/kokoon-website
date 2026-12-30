@@ -1,0 +1,33 @@
+# Vérification automatique : le JavaScript se construit et Theme Check ne trouve aucune erreur.
+# Tourne sur chaque pull request vers main et après chaque fusion.
+name: Vérifier le thème
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build + Theme Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les outils
+        run: npm ci
+
+      - name: Construire le JavaScript du thème
+        run: npm run build
+
+      - name: Theme Check
+        run: npm run check

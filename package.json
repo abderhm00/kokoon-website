@@ -3,10 +3,12 @@
   "private": true,
   "description": "KOKOON custom Shopify theme (Monographie) with a live 3D T-shirt configurator",
   "scripts": {
-    "build": "esbuild src/app.js --bundle --minify --format=iife --outfile=theme/assets/kokoon.js && esbuild src/tee3d.js --bundle --minify --format=esm --outfile=theme/assets/kokoon-3d.js"
+    "build": "esbuild src/app.js --bundle --minify --format=iife --outfile=theme/assets/kokoon.js && esbuild src/tee3d.js --bundle --minify --format=esm --outfile=theme/assets/kokoon-3d.js",
+    "check": "node build/check.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "three": "^0.171.0"
+    "@shopify/theme-check-node": "4.2.0",
+    "esbuild": "0.28.2",
+    "three": "0.171.0"
   }
 }

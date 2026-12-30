@@ -23,18 +23,24 @@ Custom Shopify Online Store 2.0 theme for **KOKOON**, a Montreal gym-apparel bra
 | `src/tee3d.js` | The three.js viewer: model loading, flat print projection, drag and momentum |
 | `src/print.js` | The back print: layout rules and the 300 dpi PNG |
 
-## Build
+## Build and checks
 
 ```bash
-npm install
+npm ci
 npm run build   # bundles src/ into theme/assets/
+npm run check   # Shopify Theme Check on theme/ (fails on any error)
 ```
 
-The branch `shopify` holds only the theme files (the content of `theme/`, at the root). It is connected to the store with the Shopify GitHub integration, so every push to that branch updates the theme in the Shopify admin. To refresh it after a change on `main`:
+## Continuous deployment
 
-```bash
-git subtree split --prefix=theme -b shopify && git push origin shopify
 ```
+pull request → checks (build + Theme Check) → merge into main → GitHub Action → branch shopify → Shopify theme
+```
+
+- `main` holds the source: `theme/`, `src/`, `build/`, `legal/`.
+- The branch `shopify` holds only the theme files (the content of `theme/`, at the root), because the Shopify GitHub integration reads the default theme folder structure. It is connected to the store, so every update of that branch updates the theme in the Shopify admin.
+- [`deploy-shopify.yml`](.github/workflows/deploy-shopify.yml) rebuilds `shopify` from `theme/` with `git subtree split` on every push to `main` that touches `theme/`. It never force-pushes: if the theme was edited in the Shopify admin, the job stops instead of overwriting those edits.
+- [`check.yml`](.github/workflows/check.yml) runs the build and Theme Check on every pull request.
 
 ## Credits
 
