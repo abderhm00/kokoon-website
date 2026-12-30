@@ -37,9 +37,11 @@
       }
     </style>
     <script>
-      /* langue choisie (FR | EN) appliquée avant l'affichage, pour éviter un éclair dans l'autre langue */
+      /* langue appliquée avant l'affichage, pour éviter un éclair dans l'autre langue :
+         ?lang=fr ou ?lang=en, sinon le choix déjà fait par le visiteur (bouton FR | EN), sinon l'anglais.
+         La version française reste complète et à un clic sur chaque page (Charte de la langue française, art. 52). */
       (function () {
-        var d = document.documentElement, l = {{ request.locale.iso_code | json }}.indexOf('en') === 0 ? 'en' : 'fr';
+        var d = document.documentElement, l = 'en';
         try {
           var q = new URLSearchParams(location.search).get('lang');
           if (q === 'en' || q === 'fr') { l = q; localStorage.setItem('kokoon.lang', JSON.stringify(q)); }
