@@ -1,4 +1,4 @@
-{%- comment -%} Le panier en page complète (sans JavaScript ou depuis un lien direct). La case des conditions est obligatoire pour passer à la caisse. {%- endcomment -%}
+{%- comment -%} Le panier en page complète (sans JavaScript ou depuis un lien direct). {%- endcomment -%}
 <section class="wrap main-pg">
   <div class="main-pg__h"><p class="label"><span data-l="fr">Panier</span><span data-l="en">Bag</span></p><h1 class="h2"><span data-l="fr">Ton panier</span><span data-l="en">Your bag</span></h1></div>
   {%- if cart.item_count == 0 -%}
@@ -30,15 +30,8 @@
         <div class="cartpg__row"><span><span data-l="fr">Sous-total</span><span data-l="en">Subtotal</span></span><span class="num">{{ cart.total_price | money_without_trailing_zeros }}</span></div>
         <p class="small" style="margin:0"><span data-l="fr">Taxes et livraison calculées à la caisse.</span><span data-l="en">Taxes and shipping calculated at checkout.</span></p>
         {%- if settings.test_mode -%}<p class="kk-test"><span data-l="fr">Mode test : la caisse fonctionne, mais aucun paiement n&#x27;est prélevé et rien n&#x27;est expédié. Choisis « Commande test (aucun paiement) ».</span><span data-l="en">Test mode: checkout works, but no payment is taken and nothing ships. Choose “Commande test (aucun paiement)”.</span></p>{%- endif -%}
-        <label class="kk-check kk-terms">
-          <input type="checkbox" name="attributes[Conditions acceptées]" value="Oui · v{{ settings.legal_version | escape }}" required>
-          <span>
-            <span data-l="fr">J&#x27;ai lu et j&#x27;accepte les {% if shop.terms_of_service %}<a class="kk-inline" href="{{ shop.terms_of_service.url }}" target="_blank" rel="noopener">conditions de vente</a>{% else %}conditions de vente{% endif %} et la {% if shop.refund_policy %}<a class="kk-inline" href="{{ shop.refund_policy.url }}" target="_blank" rel="noopener">politique de retour</a>{% else %}politique de retour{% endif %}.</span>
-            <span data-l="en">I have read and accept the {% if shop.terms_of_service %}<a class="kk-inline" href="{{ shop.terms_of_service.url }}" target="_blank" rel="noopener">terms of sale</a>{% else %}terms of sale{% endif %} and the {% if shop.refund_policy %}<a class="kk-inline" href="{{ shop.refund_policy.url }}" target="_blank" rel="noopener">returns policy</a>{% else %}returns policy{% endif %}.</span>
-          </span>
-        </label>
         <button class="btn btn--wide" type="submit" name="checkout"><span data-l="fr">Passer à la caisse</span><span data-l="en">Checkout</span></button>
-        <button class="link small" type="submit" name="update" formnovalidate style="justify-self:start"><span data-l="fr">Mettre à jour</span><span data-l="en">Update</span></button>
+        <button class="link small" type="submit" name="update" style="justify-self:start"><span data-l="fr">Mettre à jour</span><span data-l="en">Update</span></button>
       </div>
     </form>
   {%- endif -%}
