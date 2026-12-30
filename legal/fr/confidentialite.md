@@ -39,6 +39,8 @@ Seulement ce qui est nécessaire, et seulement pour ces fins :
 
 On ne vend pas et on ne loue pas tes renseignements.
 
+**Shopify, de son côté** : Shopify héberge la boutique et traite les renseignements des visiteurs pour la faire fonctionner. Shopify peut aussi utiliser des renseignements sur ton activité dans notre boutique, chez d'autres marchands et avec Shopify pour offrir et améliorer ses propres services, par exemple la publicité ou les recommandations de produits. Pour ces fins, c'est Shopify qui est responsable de tes renseignements, et ils peuvent être partagés avec Shopify et des tiers qui peuvent se trouver dans d'autres pays. Aucun autre marchand n'a accès à tes renseignements. Si tu refuses les témoins non essentiels dans le bandeau, Shopify n'utilise pas les données de ton appareil à des fins non essentielles, comme la publicité. Pour en savoir plus ou exercer tes droits auprès de Shopify : [politique de confidentialité de Shopify](https://www.shopify.com/legal/privacy/app-users) et [portail de confidentialité de Shopify](https://privacy.shopify.com/fr).
+
 ## 5. Hors du Québec
 
 Shopify, ses partenaires et Google conservent des données sur des serveurs situés hors du Québec, notamment ailleurs au Canada et aux États-Unis. Avant de leur confier tes renseignements, on a évalué les risques pour ta vie privée : ces entreprises s'engagent par contrat à les protéger et utilisent des mesures de sécurité reconnues.
@@ -49,7 +51,7 @@ Shopify, ses partenaires et Google conservent des données sur des serveurs situ
 - **Statistiques et préférences de Shopify** : seulement avec ton accord, donné dans le bandeau des témoins. Tu peux changer ton choix en tout temps avec le lien « Témoins » au bas du site.
 - **Publicité** : aucun témoin publicitaire pour l'instant. Si on en ajoute (par exemple le pixel de Meta), ils seront désactivés par défaut et cette page sera mise à jour avant.
 - **Dans ton navigateur** : le site garde tes préférences (langue, chiffre en cours, unité kg ou lbs, cœurs du fil). Elles restent sur ton appareil et ne nous sont pas envoyées. Pour choisir kg ou lbs par défaut, le site lit le fuseau horaire de ton appareil, sans le transmettre.
-- On ne fait ni profilage publicitaire, ni décision fondée uniquement sur un traitement automatisé.
+- KOKOON ne fait ni profilage publicitaire, ni décision fondée uniquement sur un traitement automatisé (pour Shopify, voir la section 4).
 
 ## 7. Combien de temps on garde tes renseignements
 

@@ -39,6 +39,8 @@ Only what is necessary, and only for these purposes:
 
 We do not sell or rent your information.
 
+**Shopify, on its side**: Shopify hosts the shop and processes visitors' information to run it. Shopify may also use information about your activity in our shop, with other merchants and with Shopify to provide and improve its own services, for example advertising or product recommendations. For those purposes, Shopify is responsible for your information, and it may be shared with Shopify and third parties, which may be located in other countries. No other merchant can access your information. If you decline non-essential cookies in the banner, Shopify does not use your device data for non-essential purposes, such as advertising. To learn more or exercise your rights with Shopify: [Shopify's Consumer Privacy Policy](https://www.shopify.com/legal/privacy/app-users) and [Shopify's privacy portal](https://privacy.shopify.com/en).
+
 ## 5. Outside Québec
 
 Shopify, its partners and Google keep data on servers outside Québec, including elsewhere in Canada and in the United States. Before entrusting your information to them, we assessed the privacy risks: these companies are bound by contract to protect it and use recognised security measures.
@@ -49,7 +51,7 @@ Shopify, its partners and Google keep data on servers outside Québec, including
 - **Shopify statistics and preferences**: only with your consent, given in the cookie banner. You can change your choice at any time with the “Cookies” link at the bottom of the site.
 - **Advertising**: no advertising cookies for now. If we add any (for example the Meta pixel), they will be off by default and this page will be updated first.
 - **In your browser**: the site keeps your preferences (language, number in progress, kg or lbs, feed hearts). They stay on your device and are not sent to us. To choose kg or lbs by default, the site reads your device's time zone, without sending it.
-- We do no advertising profiling and make no decision based solely on automated processing.
+- KOKOON does no advertising profiling and makes no decision based solely on automated processing (for Shopify, see section 4).
 
 ## 7. How long we keep your information
 
