@@ -557,3 +557,10 @@ html[data-lang="en"] [data-l="fr"], html:not([data-lang="en"]) [data-l="en"] { d
 /* ---------- communauté : fil réel ---------- */
 .feed__empty { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--fg-2); font-size: 15px; }
 .feed__h.is-solo { padding: 0 11px; }
+
+/* ---------- communauté : carte Instagram ---------- */
+.igc { display: grid; gap: 14px; justify-items: start; padding: 22px 0 0; border-top: 1px solid var(--line); max-width: 34em; }
+.igc__h { display: inline-flex; align-items: center; gap: 10px; font: 500 19px/1.2 var(--font-body); letter-spacing: -.01em; }
+.igc__h svg { width: 22px; height: 22px; flex: none; }
+.igc__h:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.igc .small { margin: 0; }

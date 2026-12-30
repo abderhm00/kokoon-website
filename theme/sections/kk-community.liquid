@@ -1,6 +1,6 @@
 {%- comment -%}
   La communauté : les derniers résultats des clients qui ont accepté de les afficher (pseudo + chiffre, jamais le nom),
-  et le lien vers Instagram.
+  et le compte Instagram.
   Le fil de démonstration (pseudos inventés) n'apparaît qu'en mode test : une fois les ventes ouvertes, seuls les vrais
   résultats s'affichent. Chaque vrai résultat est un bloc « Résultat » de cette section (le plus récent en premier).
   Textes FR et EN.
@@ -27,7 +27,14 @@
         <h2 class="h2" id="h-com-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2>
         <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
         {%- if settings.instagram_url != blank -%}
-          <p><a class="link" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.ig_label, en: section.settings.ig_label_en %} {{ settings.instagram_handle | escape }} <span class="arrow" aria-hidden="true">→</span></a></p>
+          <div class="igc">
+            <a class="igc__h" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+              <span>{{ settings.instagram_handle | escape }}</span>
+            </a>
+            <p class="small">{% render 'kk-t', fr: section.settings.ig_text, en: section.settings.ig_text_en %}</p>
+            <a class="btn btn--line" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.ig_label, en: section.settings.ig_label_en %} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         {%- endif -%}
       </div>
       <div class="open__r" data-rv style="align-content:start">
@@ -58,8 +65,11 @@
     { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "Recent\nbuyers." },
     { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Chaque t-shirt porte un vrai chiffre. Avec leur accord, on affiche ici les derniers résultats de nos clients : un pseudo et un chiffre, jamais un nom." },
     { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "Every tee carries a real number. With their consent, we show our customers' latest results here: a username and a number, never a name." },
-    { "type": "text", "id": "ig_label", "label": "Lien Instagram (FR)", "default": "Suivre" },
-    { "type": "text", "id": "ig_label_en", "label": "Lien Instagram (EN)", "default": "Follow" },
+    { "type": "header", "content": "Instagram" },
+    { "type": "text", "id": "ig_label", "label": "Bouton Instagram (FR)", "default": "Suivre sur Instagram" },
+    { "type": "text", "id": "ig_label_en", "label": "Bouton Instagram (EN)", "default": "Follow on Instagram" },
+    { "type": "textarea", "id": "ig_text", "label": "Texte Instagram (FR)", "default": "Identifie @kokoonsportswear quand tu portes ton t-shirt. On te demande toujours avant de repartager ta photo." },
+    { "type": "textarea", "id": "ig_text_en", "label": "Texte Instagram (EN)", "default": "Tag @kokoonsportswear when you wear your tee. We always ask before reposting your photo." },
     { "type": "header", "content": "Le fil" },
     { "type": "text", "id": "feed_label", "label": "Titre du fil (FR)", "default": "Derniers résultats" },
     { "type": "text", "id": "feed_label_en", "label": "Titre du fil (EN)", "default": "Latest results" },
