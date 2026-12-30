@@ -1,4 +1,4 @@
-// Textes légaux : legal/fr/*.md + legal/en/*.md → dist/legal/*.html
+// Textes légaux : legal/fr/*.md + legal/en/*.md → legal/shopify/*.html (gardés dans le dépôt, prêts à copier)
 // Chaque politique Shopify reçoit la version française d'abord (Charte de la langue française, art. 55),
 // puis la version anglaise. Les fichiers HTML produits sont ceux qu'on copie dans Shopify
 // (Paramètres > Politiques), une politique par fichier.
@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'dist', 'legal');
+const OUT = path.join(ROOT, 'legal', 'shopify');
 
 export const POLICIES = [
   { type: 'TERMS_OF_SERVICE', fr: 'conditions-de-vente.md', en: 'terms-of-sale.md' },

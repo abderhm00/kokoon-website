@@ -15,10 +15,22 @@ Les pages légales de la boutique, versionnées ici. Chaque modification est dat
 Ces textes vivent dans **Shopify > Paramètres > Politiques**, pas dans le thème : c'est là que la caisse Shopify les lit pour afficher ses liens. Le pied de page du thème affiche automatiquement chaque politique remplie.
 
 ```bash
-npm run legal   # écrit dist/legal/<POLITIQUE>.html : le français d'abord, puis l'anglais
+npm run legal   # écrit legal/shopify/<POLITIQUE>.html : le français d'abord, puis l'anglais
 ```
 
-Chaque fichier HTML se colle tel quel dans la politique Shopify du même nom.
+Les fichiers de [`shopify/`](shopify/) sont prêts à copier. Pour chaque politique :
+
+1. Ouvre le fichier sur GitHub et clique sur **Copier** (deux carrés, en haut à droite).
+2. Dans Shopify > Paramètres > Politiques, ouvre la politique du même nom.
+3. Passe l'éditeur en mode HTML (**</>**), remplace tout le contenu par le texte copié, puis **Enregistrer**.
+
+| Fichier | Politique Shopify |
+|---|---|
+| [`TERMS_OF_SERVICE.html`](shopify/TERMS_OF_SERVICE.html) | Conditions d'utilisation |
+| [`REFUND_POLICY.html`](shopify/REFUND_POLICY.html) | Politique de remboursement |
+| [`SHIPPING_POLICY.html`](shopify/SHIPPING_POLICY.html) | Politique d'expédition |
+| [`PRIVACY_POLICY.html`](shopify/PRIVACY_POLICY.html) | Politique de confidentialité |
+| [`CONTACT_INFORMATION.html`](shopify/CONTACT_INFORMATION.html) | Coordonnées |
 
 ## Avant l'ouverture des ventes
 
