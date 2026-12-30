@@ -550,10 +550,15 @@ function addClassic(id, props, file) {
   });
 }
 
-/* ---------- la communauté : derniers résultats (démo tant qu'il n'y a pas de vraies commandes) ---------- */
+/* ---------- la communauté : derniers résultats ----------
+   Mode test : fil de démonstration (pseudos inventés, indiqué « Démo »). Sinon : seulement les vrais résultats,
+   ajoutés à la main (blocs « Résultat »), sans rotation et sans faux compteur de cœurs. */
 function initCommunity(sec) {
   const list = $('[data-feed]', sec);
   if (!list) return;
+  const demo = sec.hasAttribute('data-demo');
+  let real = [];
+  try { real = JSON.parse(($('[data-feed-entries]', sec) || {}).textContent || '[]'); } catch (e) { real = []; }
   const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
   let unit = store.get('unit', /^America\//.test(tz) ? 'lbs' : 'kg');
   const unitBtns = $$('[data-unit]', sec);
@@ -572,16 +577,18 @@ function initCommunity(sec) {
   const entry = () => {
     const plus = Math.random() < 0.28;
     const kg = plus ? 2 + ((Math.random() * 11) | 0) : 3 + Math.round(Math.pow(Math.random(), 1.4) * 38);
-    return { id: 'd' + Date.now() + '-' + (uid++), name: pseudo(), plus, kg, hearts: (Math.random() * 64) | 0 };
+    return { id: 'd' + Date.now() + '-' + (uid++), name: pseudo(), plus, n: kg, u: 'kg', hearts: (Math.random() * 64) | 0 };
   };
-  const val = (e) => (unit === 'lbs' ? Math.round(e.kg * 2.20462) : e.kg);
+  // chaque résultat garde son unité d'origine ; on convertit seulement pour l'affichage
+  const val = (e) => { const n = Number(e.n) || 0; if (unit === 'lbs') return e.u === 'lbs' ? n : Math.round(n * 2.20462); return e.u === 'lbs' ? Math.round(n / 2.20462) : n; };
   const html = (e) => {
     const n = val(e), u = unit === 'lbs' ? 'lbs' : 'kg';
     const txt = e.plus ? t('feed_plus') : t('feed_minus');
     const on = liked.has(e.id);
-    return `<li class="feed__i" data-id="${e.id}"><span class="feed__n">${esc(e.name || t('anon'))}</span><span class="feed__t">${esc(fr(txt))}</span><span class="feed__v num"><b>${e.plus ? '+' : '−'}${n}</b> ${u}</span><button type="button" class="feed__h" aria-pressed="${on}" aria-label="${esc(t('like'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg><span class="num">${e.hearts + (on ? 1 : 0)}</span></button></li>`;
+    const count = typeof e.hearts === 'number' ? `<span class="num">${e.hearts + (on ? 1 : 0)}</span>` : '';
+    return `<li class="feed__i" data-id="${e.id}"><span class="feed__n">${esc(e.name || t('anon'))}</span><span class="feed__t">${esc(fr(txt))}</span><span class="feed__v num"><b>${e.plus ? '+' : '−'}${n}</b> ${u}</span><button type="button" class="feed__h${count ? '' : ' is-solo'}" aria-pressed="${on}" aria-label="${esc(t('like'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg>${count}</button></li>`;
   };
-  let items = Array.from({ length: 6 }, entry);
+  let items = demo ? Array.from({ length: 6 }, entry) : real.map((r, i) => ({ id: 'r' + i + '-' + String(r.name || '').slice(0, 12), name: r.name || null, plus: !!r.plus, n: r.n, u: r.u === 'lbs' ? 'lbs' : 'kg' }));
   const render = () => { list.innerHTML = items.map(html).join(''); unitBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === unit))); };
   render();
   langListeners.add(render);
@@ -593,10 +600,10 @@ function initCommunity(sec) {
     store.set('likes', Array.from(liked).slice(-200));
     const it = items.find((x) => x.id === id);
     h.setAttribute('aria-pressed', String(liked.has(id)));
-    $('span', h).textContent = it.hearts + (liked.has(id) ? 1 : 0);
+    const c = $('span', h); if (c && it && typeof it.hearts === 'number') c.textContent = it.hearts + (liked.has(id) ? 1 : 0);
     if (liked.has(id) && !reduce) { h.classList.remove('is-pop'); void h.offsetWidth; h.classList.add('is-pop'); }
   });
-  if (reduce) return;
+  if (reduce || !demo) return;
   let paused = false, visible = false;
   sec.addEventListener('pointerenter', () => { paused = true; });
   sec.addEventListener('pointerleave', () => { paused = false; });
