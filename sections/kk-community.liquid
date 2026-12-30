@@ -1,28 +1,93 @@
 {%- comment -%}
-  La communauté : les derniers résultats des clients qui ont accepté de les afficher (pseudo + chiffre).
-  Tant que les ventes ne sont pas ouvertes, le fil est une démo, clairement indiquée. Textes FR et EN.
+  La communauté : les derniers résultats des clients qui ont accepté de les afficher (pseudo + chiffre, jamais le nom),
+  le compte Instagram, et un formulaire « Partage ton résultat » (formulaire de contact Shopify, consentement exprès, 18 ans et plus).
+  Le fil de démonstration (pseudos inventés) n'apparaît qu'en mode test : une fois les ventes ouvertes, seuls les vrais
+  résultats s'affichent. Chaque vrai résultat est un bloc « Résultat » de cette section (le plus récent en premier).
+  Textes FR et EN.
 {%- endcomment -%}
-<section class="sec" id="{{ section.settings.anchor | default: 'communaute' }}" aria-labelledby="h-com-{{ section.id }}" data-kk-community>
+{%- liquid
+  assign demo = false
+  if section.settings.demo and settings.test_mode
+    assign demo = true
+  endif
+  assign entries = section.blocks | where: 'type', 'entry'
+  assign feed_empty = false
+  if demo == false and entries.size == 0
+    assign feed_empty = true
+  endif
+-%}
+<section class="sec" id="{{ section.settings.anchor | default: 'communaute' }}" aria-labelledby="h-com-{{ section.id }}" data-kk-community{% if demo %} data-demo{% endif %}>
+  <script type="application/json" data-feed-entries>
+    [{%- for b in entries limit: 12 -%}{"name": {{ b.settings.pseudo | strip | json }}, "plus": {% if b.settings.sign == '+' %}true{% else %}false{% endif %}, "n": {{ b.settings.number | plus: 0 }}, "u": {{ b.settings.unit | default: 'kg' | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+  </script>
   <div class="wrap">
     <div class="open" style="align-items:start">
       <div class="open__l" data-rv>
-        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %} {% if section.settings.demo %}<span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</p>
+        <p class="label">{% render 'kk-t', fr: section.settings.label, en: section.settings.label_en %} {% if demo %}<span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</p>
         <h2 class="h2" id="h-com-{{ section.id }}">{% render 'kk-title', fr: section.settings.title, en: section.settings.title_en %}</h2>
         <p class="body">{% render 'kk-t', fr: section.settings.text, en: section.settings.text_en %}</p>
         {%- if settings.instagram_url != blank -%}
-          <p><a class="link" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.ig_label, en: section.settings.ig_label_en %} {{ settings.instagram_handle | escape }} <span class="arrow" aria-hidden="true">→</span></a></p>
+          <div class="igc">
+            <a class="igc__h" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+              <span>{{ settings.instagram_handle | escape }}</span>
+            </a>
+            <p class="small">{% render 'kk-t', fr: section.settings.ig_text, en: section.settings.ig_text_en %}</p>
+            <a class="btn btn--line" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">{% render 'kk-t', fr: section.settings.ig_label, en: section.settings.ig_label_en %} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         {%- endif -%}
       </div>
       <div class="open__r" data-rv style="align-content:start">
         <div class="feed__top">
-          <span class="label">{% render 'kk-t', fr: section.settings.feed_label, en: section.settings.feed_label_en %}{% if section.settings.demo %} · <span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</span>
+          <span class="label">{% render 'kk-t', fr: section.settings.feed_label, en: section.settings.feed_label_en %}{% if demo %} · <span class="demo">{% render 'kk-t', fr: section.settings.demo_label, en: section.settings.demo_label_en %}</span>{% endif %}</span>
           <div class="seg" role="group" aria-label="Unité" data-en-aria-label="Unit">
             <button type="button" data-unit="kg" aria-pressed="true">kg</button>
             <button type="button" data-unit="lbs" aria-pressed="false">lbs</button>
           </div>
         </div>
         <ul class="feed" data-feed aria-live="off"></ul>
-        <p class="kk-test feed__note">{% render 'kk-t', fr: section.settings.note, en: section.settings.note_en %}</p>
+        {%- if feed_empty -%}<p class="feed__empty">{% render 'kk-t', fr: section.settings.empty_text, en: section.settings.empty_text_en %}</p>{%- endif -%}
+        <p class="kk-test feed__note">{%- if demo -%}{% render 'kk-t', fr: section.settings.note, en: section.settings.note_en %}{%- else -%}{% render 'kk-t', fr: section.settings.note_real, en: section.settings.note_real_en %}{%- endif -%}</p>
+
+        {%- if section.settings.show_form -%}
+          {%- form 'contact', id: 'partage', class: 'share' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="share__ok" role="status">{% render 'kk-t', fr: section.settings.form_ok, en: section.settings.form_ok_en %}</p>
+            {%- else -%}
+              <details class="share__d"{% if form.errors %} open{% endif %}>
+                <summary class="btn btn--line btn--wide">{% render 'kk-t', fr: section.settings.form_label, en: section.settings.form_label_en %}</summary>
+                <div class="share__body">
+                  {{ form.errors | default_errors }}
+                  <input type="hidden" name="contact[Sujet]" value="Communauté : partage de résultat">
+                  <label class="small share__f"><span data-l="fr">Pseudo affiché</span><span data-l="en">Username shown</span>
+                    <input class="kk-field" type="text" name="contact[Pseudo]" maxlength="24" required autocomplete="nickname" placeholder="ex. max_27" data-en-placeholder="e.g. max_27">
+                  </label>
+                  <div class="share__f">
+                    <span class="small"><span data-l="fr">Ton résultat</span><span data-l="en">Your result</span></span>
+                    <div class="share__num">
+                      <select class="kk-field" name="contact[Signe]" aria-label="Signe" data-en-aria-label="Sign"><option value="−">− (perdu · lost)</option><option value="+">+ (pris · gained)</option></select>
+                      <input class="kk-field" type="text" name="contact[Chiffre]" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" required aria-label="Chiffre (1 à 3 chiffres)" data-en-aria-label="Number (1 to 3 digits)" placeholder="25">
+                      <select class="kk-field" name="contact[Unité]" aria-label="Unité" data-en-aria-label="Unit"><option value="kg">kg</option><option value="lbs">lbs</option></select>
+                    </div>
+                  </div>
+                  <label class="small share__f"><span data-l="fr">Instagram (facultatif)</span><span data-l="en">Instagram (optional)</span>
+                    <input class="kk-field" type="text" name="contact[Instagram]" maxlength="40" autocomplete="off" placeholder="@" >
+                  </label>
+                  <label class="small share__f"><span data-l="fr">Courriel</span><span data-l="en">Email</span>
+                    <input class="kk-field" type="email" name="contact[email]" required autocomplete="email">
+                  </label>
+                  <label class="small share__f"><span data-l="fr">Un mot sur ton parcours (facultatif)</span><span data-l="en">A word about your journey (optional)</span>
+                    <textarea class="kk-field" name="contact[body]" maxlength="600" rows="3"></textarea>
+                  </label>
+                  <label class="kk-check"><input type="checkbox" name="contact[Accord de publication]" value="Oui : pseudo et chiffre sur kokoon.ca et en story Instagram (v{{ settings.legal_version | escape }})" required><span>{% render 'kk-t', fr: section.settings.form_consent, en: section.settings.form_consent_en %}</span></label>
+                  <label class="kk-check"><input type="checkbox" name="contact[18 ans ou plus]" value="Oui" required><span><span data-l="fr">J'ai 18 ans ou plus.</span><span data-l="en">I am 18 or older.</span></span></label>
+                  <p class="kk-test">{% render 'kk-t', fr: section.settings.form_note, en: section.settings.form_note_en %}{%- if shop.privacy_policy %} <a class="kk-inline" href="{{ shop.privacy_policy.url }}"><span data-l="fr">Politique de confidentialité</span><span data-l="en">Privacy policy</span></a>{%- endif -%}</p>
+                  <button class="btn" type="submit"><span data-l="fr">Envoyer</span><span data-l="en">Send</span></button>
+                </div>
+              </details>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -39,15 +104,42 @@
     { "type": "textarea", "id": "title_en", "label": "Titre (EN)", "default": "Recent\nbuyers." },
     { "type": "textarea", "id": "text", "label": "Texte (FR)", "default": "Chaque t-shirt porte un vrai chiffre. Avec leur accord, on affiche ici les derniers résultats de nos clients : un pseudo et un chiffre, jamais un nom." },
     { "type": "textarea", "id": "text_en", "label": "Texte (EN)", "default": "Every tee carries a real number. With their consent, we show our customers' latest results here: a username and a number, never a name." },
+    { "type": "header", "content": "Instagram" },
+    { "type": "text", "id": "ig_label", "label": "Bouton Instagram (FR)", "default": "Suivre sur Instagram" },
+    { "type": "text", "id": "ig_label_en", "label": "Bouton Instagram (EN)", "default": "Follow on Instagram" },
+    { "type": "textarea", "id": "ig_text", "label": "Texte Instagram (FR)", "default": "Identifie @kokoonsportswear quand tu portes ton t-shirt. On te demande toujours avant de repartager ta photo." },
+    { "type": "textarea", "id": "ig_text_en", "label": "Texte Instagram (EN)", "default": "Tag @kokoonsportswear when you wear your tee. We always ask before reposting your photo." },
+    { "type": "header", "content": "Le fil" },
     { "type": "text", "id": "feed_label", "label": "Titre du fil (FR)", "default": "Derniers résultats" },
     { "type": "text", "id": "feed_label_en", "label": "Titre du fil (EN)", "default": "Latest results" },
-    { "type": "checkbox", "id": "demo", "label": "Mode démo (pseudos et chiffres inventés)", "default": true },
+    { "type": "checkbox", "id": "demo", "label": "Fil de démonstration en mode test", "default": true, "info": "Pseudos et chiffres inventés, indiqués « Démo ». Ne s'affiche jamais quand le mode test est désactivé." },
     { "type": "text", "id": "demo_label", "label": "Étiquette démo (FR)", "default": "Démo · commandes test" },
     { "type": "text", "id": "demo_label_en", "label": "Étiquette démo (EN)", "default": "Demo · test orders" },
-    { "type": "text", "id": "note", "label": "Note sous le fil (FR)", "default": "Démo : les pseudos et les chiffres sont inventés tant que les ventes ne sont pas ouvertes. Plus tard, seuls les clients qui l'acceptent au moment de commander y apparaîtront." },
-    { "type": "text", "id": "note_en", "label": "Note sous le fil (EN)", "default": "Demo: usernames and numbers are made up until sales open. Later, only customers who agree to it when they order will appear here." },
-    { "type": "text", "id": "ig_label", "label": "Lien Instagram (FR)", "default": "Suivre" },
-    { "type": "text", "id": "ig_label_en", "label": "Lien Instagram (EN)", "default": "Follow" }
+    { "type": "text", "id": "note", "label": "Note sous le fil de démonstration (FR)", "default": "Démo : les pseudos et les chiffres sont inventés tant que les ventes ne sont pas ouvertes. Plus tard, seuls les clients qui l'acceptent au moment de commander y apparaîtront." },
+    { "type": "text", "id": "note_en", "label": "Note sous le fil de démonstration (EN)", "default": "Demo: usernames and numbers are made up until sales open. Later, only customers who agree to it when they order will appear here." },
+    { "type": "textarea", "id": "note_real", "label": "Note sous le vrai fil (FR)", "default": "Seuls les clients qui l'ont accepté apparaissent ici, avec un pseudo. Ces résultats ne sont pas typiques et ne promettent rien. Pour retirer le tien : kokoonsportswear@gmail.com." },
+    { "type": "textarea", "id": "note_real_en", "label": "Note sous le vrai fil (EN)", "default": "Only customers who agreed appear here, with a username. These results are not typical and promise nothing. To remove yours: kokoonsportswear@gmail.com." },
+    { "type": "textarea", "id": "empty_text", "label": "Fil vide (FR)", "default": "Les premiers résultats arrivent avec les premières commandes. Coche la case au moment de commander, ou partage ton résultat ci-dessous." },
+    { "type": "textarea", "id": "empty_text_en", "label": "Fil vide (EN)", "default": "The first results arrive with the first orders. Tick the box when you order, or share your result below." },
+    { "type": "header", "content": "Formulaire « Partage ton résultat »" },
+    { "type": "checkbox", "id": "show_form", "label": "Afficher le formulaire", "default": true, "info": "Les réponses arrivent par courriel (formulaire de contact Shopify). Tu ajoutes ensuite le résultat au fil avec un bloc « Résultat »." },
+    { "type": "text", "id": "form_label", "label": "Bouton (FR)", "default": "Partager mon résultat" },
+    { "type": "text", "id": "form_label_en", "label": "Bouton (EN)", "default": "Share my result" },
+    { "type": "textarea", "id": "form_consent", "label": "Case de consentement (FR)", "default": "J'accepte que KOKOON publie mon pseudo et mon chiffre sur kokoon.ca et en story Instagram. Je peux retirer mon accord en tout temps." },
+    { "type": "textarea", "id": "form_consent_en", "label": "Case de consentement (EN)", "default": "I agree that KOKOON may publish my username and my number on kokoon.ca and in an Instagram story. I can withdraw my consent at any time." },
+    { "type": "textarea", "id": "form_note", "label": "Note sous le formulaire (FR)", "default": "Ton courriel sert seulement à vérifier ta demande et à te répondre. Il n'est jamais publié." },
+    { "type": "textarea", "id": "form_note_en", "label": "Note sous le formulaire (EN)", "default": "Your email is only used to check your request and reply to you. It is never published." },
+    { "type": "textarea", "id": "form_ok", "label": "Message après l'envoi (FR)", "default": "Merci ! On a bien reçu ton résultat. On l'ajoute au fil après vérification, avec ton pseudo." },
+    { "type": "textarea", "id": "form_ok_en", "label": "Message après l'envoi (EN)", "default": "Thanks! We received your result. We will add it to the feed after checking it, with your username." }
+  ],
+  "blocks": [
+    { "type": "entry", "name": "Résultat", "settings": [
+      { "type": "paragraph", "content": "Un vrai résultat, seulement avec l'accord du client (case cochée à la commande ou formulaire). Mets le plus récent en premier." },
+      { "type": "text", "id": "pseudo", "label": "Pseudo (vide = « Anonyme »)" },
+      { "type": "select", "id": "sign", "label": "Signe", "default": "-", "options": [{ "value": "-", "label": "− (perdu)" }, { "value": "+", "label": "+ (pris)" }] },
+      { "type": "text", "id": "number", "label": "Chiffre (1 à 3 chiffres)", "default": "10" },
+      { "type": "select", "id": "unit", "label": "Unité", "default": "kg", "options": [{ "value": "kg", "label": "kg" }, { "value": "lbs", "label": "lbs" }] }
+    ] }
   ],
   "presets": [{ "name": "La communauté" }]
 }

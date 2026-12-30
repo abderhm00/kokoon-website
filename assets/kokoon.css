@@ -392,8 +392,8 @@ input { font: inherit; color: inherit; }
 .hd__in { position: relative; }
 .hd__count { min-width: 2.2ch; }
 /* mentions grises du mode test */
-.kk-test { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-3); text-wrap: pretty; }
-.kk-test b { font-weight: 500; color: var(--fg-2); }
+.kk-test { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
+.kk-test b { font-weight: 500; color: var(--fg); }
 /* pastilles de couleur : trois ronds discrets */
 .sw { display: inline-flex; align-items: center; gap: 10px; }
 .sw__b { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(14 34 51 / .22); transition: transform .4s var(--ease); }
@@ -542,3 +542,39 @@ html[data-lang="en"] [data-l="fr"], html:not([data-lang="en"]) [data-l="en"] { d
   .stage__turn { top: 10px; right: 10px; bottom: auto; padding: 0; width: 44px; }
   .stage__turn [data-l] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* ---------- légal : mentions lisibles, cases obligatoires, liens vers les politiques ---------- */
+.pdp__note { margin: -6px 0 0; font-size: 13.5px; }
+.kk-agree { display: grid; gap: 12px; padding: 16px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.kk-agree .kk-check, .kk-terms { font-size: 14px; line-height: 1.5; }
+.kk-recap { margin: 0; font-weight: 500; font-size: 15px; font-variant-numeric: tabular-nums; }
+.kk-inline, .kk-links a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.kk-inline:hover, .kk-links a:hover { text-decoration-thickness: 2px; }
+.kk-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.kk-check input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+
+/* ---------- communauté : fil réel ---------- */
+.feed__empty { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--fg-2); font-size: 15px; }
+.feed__h.is-solo { padding: 0 11px; }
+
+/* ---------- communauté : carte Instagram ---------- */
+.igc { display: grid; gap: 14px; justify-items: start; padding: 22px 0 0; border-top: 1px solid var(--line); max-width: 34em; }
+.igc__h { display: inline-flex; align-items: center; gap: 10px; font: 500 19px/1.2 var(--font-body); letter-spacing: -.01em; }
+.igc__h svg { width: 22px; height: 22px; flex: none; }
+.igc__h:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.igc .small { margin: 0; }
+
+/* ---------- communauté : formulaire « Partage ton résultat » ---------- */
+.share { margin: 4px 0 0; }
+.share__d > summary { list-style: none; cursor: pointer; }
+.share__d > summary::-webkit-details-marker { display: none; }
+.share__d[open] > summary { box-shadow: inset 0 0 0 1px var(--fg); }
+.share__body { display: grid; gap: 18px; padding: 22px 0 4px; }
+.share__f { display: grid; gap: 6px; }
+.share__f .kk-field { width: 100%; }
+.share__num { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .9fr); gap: 12px; }
+select.kk-field { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 18px; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 6px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 1px center / 5px 5px no-repeat; color: var(--fg); }
+textarea.kk-field { height: auto; min-height: 88px; padding-top: 10px; resize: vertical; font: inherit; color: var(--fg); }
+.share .btn[type="submit"] { justify-self: start; }
+.share__ok { margin: 0; padding: 16px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 15px; }
