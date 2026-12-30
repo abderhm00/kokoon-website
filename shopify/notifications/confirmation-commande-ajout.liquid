@@ -1,0 +1,29 @@
+{%- comment -%}
+  KOKOON : bloc à ajouter au courriel « Confirmation de commande » envoyé au client.
+  Avec lui, ce courriel devient l'exemplaire du contrat que la loi demande d'envoyer au client
+  (Loi sur la protection du consommateur, art. 54.7) : le résumé des conditions, la version acceptée et les liens.
+  Où le coller : Shopify > Paramètres > Notifications > Notifications aux clients > Confirmation de commande >
+  Modifier le code : colle ce bloc tout à la fin, juste avant la ligne </body>, puis Enregistrer.
+{%- endcomment -%}
+{%- assign kk_terms = '' -%}
+{%- for a in attributes -%}{%- if a.first == 'Conditions acceptées' -%}{%- assign kk_terms = a.last -%}{%- endif -%}{%- endfor -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;">
+<tr><td style="padding:24px 20px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#334656;font-size:13px;line-height:1.55;">
+  <p style="margin:0 0 8px;font-size:14px;color:#0E2233;"><strong>Ton exemplaire du contrat</strong> — garde ce courriel.</p>
+  <ul style="margin:0 0 10px;padding-left:18px;">
+    <li>Ton t-shirt est imprimé à Montréal, à la commande, exactement comme sur ta commande.</li>
+    <li>Pas de retour ni d'échange pour un changement d'avis. Défaut, erreur d'impression ou colis abîmé : on remplace ou on rembourse, à nos frais. La garantie légale s'applique toujours.</li>
+    <li>Annulation sans frais tant que l'impression n'a pas commencé : réponds à ce courriel.</li>
+    <li>Si ta commande n'est pas livrée dans les 30 jours suivant la date prévue, tu peux l'annuler avant de la recevoir et être remboursé dans les 15 jours.</li>
+  </ul>
+  {%- if kk_terms != blank -%}<p style="margin:0 0 10px;">Conditions acceptées : {{ kk_terms }}</p>{%- endif -%}
+  <p style="margin:0 0 10px;">
+    <a href="{{ shop.url }}/policies/terms-of-service" style="color:#0E2233;">Conditions de vente</a> ·
+    <a href="{{ shop.url }}/policies/refund-policy" style="color:#0E2233;">Retours et remboursements</a> ·
+    <a href="{{ shop.url }}/policies/shipping-policy" style="color:#0E2233;">Expédition</a> ·
+    <a href="{{ shop.url }}/policies/privacy-policy" style="color:#0E2233;">Confidentialité</a> ·
+    <a href="{{ shop.url }}/policies/contact-information" style="color:#0E2233;">Coordonnées</a>
+  </p>
+  <p style="margin:0;color:#5b6b78;"><em>Your copy of the contract — keep this email. The terms above are summarised in French; the full texts, in French and in English, are at the links.</em></p>
+</td></tr>
+</table>
