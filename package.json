@@ -4,7 +4,8 @@
   "description": "KOKOON custom Shopify theme (Monographie) with a live 3D T-shirt configurator",
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=iife --outfile=theme/assets/kokoon.js && esbuild src/tee3d.js --bundle --minify --format=esm --outfile=theme/assets/kokoon-3d.js",
-    "check": "node build/check.mjs"
+    "check": "node build/check.mjs",
+    "legal": "node build/legal.mjs"
   },
   "devDependencies": {
     "@shopify/theme-check-node": "4.2.0",
