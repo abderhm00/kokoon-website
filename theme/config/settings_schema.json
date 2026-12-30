@@ -32,7 +32,7 @@
         "type": "url",
         "id": "instagram_url",
         "label": "Instagram",
-        "default": "https://www.instagram.com/kokoonsportswear/"
+        "info": "Adresse complète du compte, par exemple https://www.instagram.com/kokoonsportswear/"
       },
       {
         "type": "text",
