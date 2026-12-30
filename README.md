@@ -12,6 +12,9 @@ Custom Shopify Online Store 2.0 theme for **KOKOON**, a Montreal gym-apparel bra
 - **Accessibility.** A button alternative to dragging (WCAG 2.2, criterion 2.5.7), visible focus, reduced-motion support, labels for screen readers.
 - **Performance.** A 2D preview shows at once; the 3D viewer loads only when the stage scrolls into view. No third-party scripts.
 - **Test mode.** The whole flow (customise, cart, checkout) works while no payment is taken.
+- **Legal by design (Québec).** Versioned terms, returns, shipping and privacy texts in [`legal/`](legal/), French first. Two unticked confirmations (the custom tee, then the terms) are required before checkout, and each one is stored on the order with the terms version and a UTC timestamp. The community feed only shows customers who gave express consent.
+- **Print file by email.** The staff “New order” email template ([`shopify/notifications/`](shopify/notifications/)) gives a download button for each PNG.
+- **CI/CD.** Every pull request runs the build and Theme Check; every merge deploys the theme to Shopify.
 - **Theme Check: 0 offenses.**
 
 ## Structure
@@ -22,6 +25,10 @@ Custom Shopify Online Store 2.0 theme for **KOKOON**, a Montreal gym-apparel bra
 | `src/app.js` | Interface: configurator controls, the 3D stage, the cart drawer, the language switch |
 | `src/tee3d.js` | The three.js viewer: model loading, flat print projection, drag and momentum |
 | `src/print.js` | The back print: layout rules and the 300 dpi PNG |
+| `build/` | Glyph outlines, Theme Check script, legal texts → Shopify policy HTML |
+| `legal/` | Terms, returns, shipping, privacy and contact pages (FR and EN) |
+| `shopify/` | Email templates and admin settings that live outside the theme |
+| `docs/` | Test guide for a full order |
 
 ## Build and checks
 
