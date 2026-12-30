@@ -1,0 +1,40 @@
+# Déploiement automatique du thème.
+# Shopify lit seulement la branche « shopify », où les dossiers du thème sont à la racine.
+# À chaque changement du dossier theme/ dans main, cette action reconstruit la branche shopify
+# à partir de theme/ (git subtree split), puis Shopify met à jour le thème « kokoon-website/shopify ».
+name: Déployer le thème sur Shopify
+
+on:
+  push:
+    branches: [main]
+    paths: ['theme/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-shopify
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: theme/ → branche shopify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer tout l'historique
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Extraire theme/ et pousser sur shopify
+        run: |
+          git subtree split --prefix=theme -b shopify-deploy
+          # Pas de --force : si quelqu'un a modifié le thème dans Shopify (éditeur de thème),
+          # la branche shopify contient des commits qui ne sont pas dans main. Dans ce cas on
+          # s'arrête sans rien écraser, et on rapatrie d'abord ces changements dans main.
+          if ! git push origin shopify-deploy:shopify; then
+            echo "::error::La branche shopify a été modifiée depuis Shopify (éditeur de thème). Rien n'a été écrasé : ramène ces changements dans main, puis relance cette action."
+            exit 1
+          fi
+          echo "Thème déployé : $(git rev-parse --short shopify-deploy)" >> "$GITHUB_STEP_SUMMARY"
