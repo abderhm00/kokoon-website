@@ -1,0 +1,37 @@
+{%- comment -%}
+  Données structurées du produit pour Google (nom, prix, disponibilité, photos).
+  En mode test, rien n'est en vente : la disponibilité dit « OutOfStock », et passe toute seule à « InStock »
+  quand le mode test est coupé et qu'il reste une variante disponible.
+  Paramètres : product, description (texte propre, sans les passages « à compléter » de la fiche Shopify).
+{%- endcomment -%}
+{%- liquid
+  assign ld_url = request.origin | append: product.url
+  assign ld_price = product.price | divided_by: 100.0
+  assign ld_availability = 'https://schema.org/OutOfStock'
+  if product.available and settings.test_mode != true
+    assign ld_availability = 'https://schema.org/InStock'
+  endif
+  assign ld_images = product.media | where: 'media_type', 'image'
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": {{ ld_url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "description": {{ description | strip_html | strip | json }},
+  "url": {{ ld_url | json }},
+  {%- if ld_images.size > 0 %}
+  "image": [{%- for m in ld_images limit: 5 -%}{{ m | image_url: width: 1600 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
+  {%- endif %}
+  "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ ld_url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ ld_price | json }},
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": {{ ld_availability | json }}
+  }
+}
+</script>
