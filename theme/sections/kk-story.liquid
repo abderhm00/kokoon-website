@@ -17,6 +17,7 @@
         </div>
       {%- endfor -%}
     </div>
+    {%- if section.settings.hint != blank -%}<p class="meta__hint" data-story-hint aria-hidden="true">{% render 'kk-t', fr: section.settings.hint, en: section.settings.hint_en %}<svg viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></p>{%- endif -%}
     <div class="meta__bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
@@ -28,7 +29,9 @@
   "settings": [
     { "type": "text", "id": "anchor", "label": "Ancre", "default": "histoire" },
     { "type": "text", "id": "label", "label": "Surtitre (FR)", "default": "L'histoire du cocon" },
-    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "The cocoon story" }
+    { "type": "text", "id": "label_en", "label": "Surtitre (EN)", "default": "The cocoon story" },
+    { "type": "text", "id": "hint", "label": "Indicateur de défilement (FR)", "default": "Fais défiler", "info": "Apparaît quand le visiteur reste 3 secondes sans défiler. Vide : pas d'indicateur." },
+    { "type": "text", "id": "hint_en", "label": "Indicateur de défilement (EN)", "default": "Scroll down" }
   ],
   "blocks": [
     { "type": "step", "name": "Étape", "settings": [

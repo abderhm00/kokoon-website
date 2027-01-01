@@ -467,6 +467,7 @@ function initProduct(sec) {
   }
   refresh();
   if (!btn) return;
+  initBuyBar(sec, btn, () => size);
   btn.addEventListener('click', async () => {
     if (btn.dataset.busy) return;
     msg.hidden = true;
@@ -486,7 +487,7 @@ function initProduct(sec) {
       return;
     }
     const v = variantFor();
-    if (!v) { msg.textContent = fr(t('unavailable')); msg.hidden = false; return; }
+    if (!v) { msg.textContent = fr(t('unavailable')); msg.hidden = false; reveal(msg); return; }
     if (!design.num || design.num === '0') { const inp = $('[data-num]', sec); if (inp) inp.focus(); }
     btn.dataset.busy = '1'; btn.textContent = t('adding'); btn.disabled = true;
     const d = Object.assign({}, design, { num: design.num || '0' });
@@ -512,12 +513,35 @@ function initProduct(sec) {
       openBag();
     } catch (err) {
       try { await addAjax(v.id, props, null); await Cart.get(); openBag(); btn.textContent = t('added'); } catch (e2) {
-        msg.textContent = fr(t('add_error')); msg.hidden = false;
+        msg.textContent = fr(t('add_error')); msg.hidden = false; reveal(msg);
       }
     } finally {
       setTimeout(() => { delete btn.dataset.busy; btn.disabled = false; refresh(); }, 1600);
     }
   });
+}
+const reveal = (el) => el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+/* la barre d'achat du téléphone : une télécommande du vrai bouton (même texte, même état, mêmes vérifications),
+   visible seulement quand le vrai bouton est hors de l'écran et que la fiche est affichée */
+function initBuyBar(sec, btn, getSize) {
+  const bar = $('[data-kk-buy]', sec);
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const go = $('[data-kk-buy-add]', bar), num = $('[data-kk-buy-num]', bar), sz = $('[data-kk-buy-size]', bar);
+  const sync = () => {
+    if (go.textContent !== btn.textContent) go.textContent = btn.textContent;
+    go.disabled = btn.disabled;
+    num.textContent = label(design);
+    sz.textContent = fr(getSize() ? t('size_s', { s: getSize() }) : t('size_none'));
+  };
+  new MutationObserver(sync).observe(btn, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+  listeners.add(sync);
+  $$('[data-size]', sec).forEach((b) => b.addEventListener('click', sync));
+  let btnSeen = false, secSeen = false;
+  const show = () => { const on = secSeen && !btnSeen; bar.classList.toggle('is-on', on); bar.inert = !on; };
+  new IntersectionObserver((en) => { btnSeen = en[en.length - 1].isIntersecting; show(); }, { threshold: 0.6 }).observe(btn);
+  new IntersectionObserver((en) => { secSeen = en[en.length - 1].isIntersecting; show(); }, { rootMargin: '0px 0px -45% 0px' }).observe(sec);
+  go.addEventListener('click', () => btn.click());
+  sync();
 }
 async function addAjax(id, props, file) {
   const fd = new FormData();
@@ -767,6 +791,15 @@ function initMeta(sec) {
   const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
   size();
   Aurora.mount($('.meta__aurora', sec));
+  // l'histoire occupe tout l'écran : après 3 s sans défiler, un petit indicateur montre qu'il y a une suite
+  const hint = $('[data-story-hint]', sec);
+  if (hint) {
+    let timer = 0;
+    const pinned = () => { const r = sec.getBoundingClientRect(); return r.top <= 1 && r.bottom > innerHeight * 1.15; };
+    const arm = () => { clearTimeout(timer); hint.classList.remove('is-on'); if (pinned()) timer = setTimeout(() => { if (pinned()) hint.classList.add('is-on'); }, 3000); };
+    addEventListener('scroll', arm, { passive: true });
+    arm();
+  }
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { size(); Aurora.size(); wake(); }, { passive: true });
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (!visible) paintPage(0, true); wake(); }).observe(sec);
