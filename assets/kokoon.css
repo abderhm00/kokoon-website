@@ -201,6 +201,11 @@ input { font: inherit; color: inherit; }
 .meta__cap.is-on { opacity: 1; transform: none; }
 .meta__cap .h2 { font-size: clamp(38px, 5.4vw, 88px); }
 .meta__cap p { margin: 0; max-width: 36em; color: var(--fg-2); text-wrap: balance; }
+.meta__hint { position: absolute; left: 0; right: 0; bottom: calc(clamp(20px, 4vh, 40px) + 11px); display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 500 11px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
+.meta__hint.is-on { opacity: 1; }
+.meta__hint svg { width: 9px; height: 12px; }
+.meta__hint.is-on svg { animation: hintDown 1.8s var(--ease-io) infinite; }
+@keyframes hintDown { 50% { transform: translateY(4px); } }
 .meta__bar { position: absolute; left: 50%; bottom: clamp(20px, 4vh, 40px); width: min(240px, 50vw); height: 1px; background: var(--line); transform: translateX(-50%); }
 .meta__bar i { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--fg); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 
@@ -578,3 +583,16 @@ select.kk-field { appearance: none; -webkit-appearance: none; cursor: pointer; p
 textarea.kk-field { height: auto; min-height: 88px; padding-top: 10px; resize: vertical; font: inherit; color: var(--fg); }
 .share .btn[type="submit"] { justify-self: start; }
 .share__ok { margin: 0; padding: 16px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: 15px; }
+
+/* la barre d'achat du téléphone et de la tablette (sous le panier, le menu et le voile) */
+.kk-buy { display: none; }
+@media (max-width: 1000px) {
+  .kk-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px max(var(--gut), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--gut), env(safe-area-inset-left, 0px)); background: var(--bg); box-shadow: inset 0 1px 0 var(--line); transform: translateY(102%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
+  .kk-buy.is-on { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+  /* un choix atteint au clavier ou par défilement automatique ne se cache jamais derrière la barre */
+  html:has(.kk-buy.is-on) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .kk-pdp :is(button, input, summary, a) { scroll-margin-bottom: 12px; }
+  .kk-buy__t { margin: 0; display: grid; gap: 2px; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--fg-2); }
+  .kk-buy__t b { font-weight: 500; font-size: 15px; color: var(--fg); white-space: nowrap; }
+  .kk-buy .btn { flex: none; min-height: 48px; padding: 0 20px; }
+}
