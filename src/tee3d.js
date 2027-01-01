@@ -9,6 +9,7 @@ import {
   ShaderChunk
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // le générateur du dos est fourni par la page (window.KKPrint, même code que le fichier d'impression)
@@ -205,7 +206,7 @@ export class TeeViewer {
 
     const tl = new TextureLoader();
     const loadTex = (url, srgb) => new Promise((res, rej) => tl.load(url, (t) => { t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); res(t); }, undefined, rej));
-    const loader = new GLTFLoader();
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     Promise.all([
       (this.o.glb instanceof ArrayBuffer ? loader.parseAsync(this.o.glb, '') : loader.loadAsync(this.o.glb)),
       loadTex(this.o.normal, false),
