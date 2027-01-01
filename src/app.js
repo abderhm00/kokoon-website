@@ -791,6 +791,15 @@ function initMeta(sec) {
   const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
   size();
   Aurora.mount($('.meta__aurora', sec));
+  // l'histoire occupe tout l'écran : après 3 s sans défiler, un petit indicateur montre qu'il y a une suite
+  const hint = $('[data-story-hint]', sec);
+  if (hint) {
+    let timer = 0;
+    const pinned = () => { const r = sec.getBoundingClientRect(); return r.top <= 1 && r.bottom > innerHeight * 1.15; };
+    const arm = () => { clearTimeout(timer); hint.classList.remove('is-on'); if (pinned()) timer = setTimeout(() => { if (pinned()) hint.classList.add('is-on'); }, 3000); };
+    addEventListener('scroll', arm, { passive: true });
+    arm();
+  }
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { size(); Aurora.size(); wake(); }, { passive: true });
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (!visible) paintPage(0, true); wake(); }).observe(sec);
