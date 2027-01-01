@@ -589,6 +589,9 @@ textarea.kk-field { height: auto; min-height: 88px; padding-top: 10px; resize: v
 @media (max-width: 1000px) {
   .kk-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px max(var(--gut), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--gut), env(safe-area-inset-left, 0px)); background: var(--bg); box-shadow: inset 0 1px 0 var(--line); transform: translateY(102%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
   .kk-buy.is-on { transform: none; visibility: visible; transition: transform .45s var(--ease); }
+  /* un choix atteint au clavier ou par défilement automatique ne se cache jamais derrière la barre */
+  html:has(.kk-buy.is-on) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .kk-pdp :is(button, input, summary, a) { scroll-margin-bottom: 12px; }
   .kk-buy__t { margin: 0; display: grid; gap: 2px; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--fg-2); }
   .kk-buy__t b { font-weight: 500; font-size: 15px; color: var(--fg); white-space: nowrap; }
   .kk-buy .btn { flex: none; min-height: 48px; padding: 0 20px; }
